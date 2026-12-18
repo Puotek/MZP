@@ -55,6 +55,7 @@ svg text{font-family:system-ui,Segoe UI,Arial,sans-serif}
 .mm div{border-radius:6px;padding:8px 10px}
 .mm .z{background:#e8eefc}.mm .g{background:#e7f6ed}.mm .w{background:#f3eee6}
 small.src{color:var(--mut)}
+.flist{list-style:none;padding:0}.flist li{padding:8px 0;border-bottom:1px solid var(--line)}.flist a{color:var(--acc);font-weight:600;text-decoration:none}.flist small{display:block;word-break:break-all}
 /* ---- mobile ---- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 section.sec,h2{scroll-margin-top:70px}
@@ -84,6 +85,7 @@ section.sec,h2{scroll-margin-top:70px}
   <h1>MZP – kolokwium</h1>
   <button class="tab on" data-v="mat">📘 Materiały</button>
   <button class="tab" data-v="cheat">🧾 Ściąga / wzory</button>
+  <button class="tab" data-v="files">📁 Pliki</button>
   <button class="tab" data-v="quiz">🎲 Próbne kolokwium (10 losowych)</button>
   <button class="tab" data-v="all">📋 Wszystkie pytania</button>
 </header>
@@ -399,6 +401,12 @@ section.sec,h2{scroll-margin-top:70px}
 <tr><td><b>Outsourcing</b></td><td>kapitałowy (spółka-córka, większa kontrola) vs kontraktowy (umowa, większa elastyczność)</td></tr>
 <tr><td><b>Autorzy</b></td><td>Hammer i Champy – BPR · Kaplan i Norton – BSC · Treacy i Wiersema – strategie · Porter – łańcuch wartości (McKinsey) · Ishikawa – fishbone · Osborn – burza mózgów · Imai – kaizen · Shewhart – karty kontrolne · Motorola – Six Sigma · Gilbreth – schemat blokowy · Keen – paradoks · Nadler – trójkąt</td></tr>
 </table></section>
+</div>
+
+<!-- ================= PLIKI ================= -->
+<div class="view" id="v-files">
+<div class="key">Linki są względne, więc działają, gdy foldery <b>Cwiczenia/</b>, <b>Wyklady/</b> i <b>Dodatkowe/</b> leżą w repozytorium obok index.html. PDF-y otwierają się w nowej karcie, także na iPhonie.</div>
+<div id="filesBox"></div>
 </div>
 
 <!-- ================= QUIZ ================= -->
@@ -867,6 +875,44 @@ const Q=[
 [0,"procesy IT","Często outsourcowane (Kodak→IBM)."]]}
 ];
 
+// ---------- pliki ----------
+const FILES={
+"📗 Ćwiczenia (najważniejsze)":[
+["Cwiczenia/CW01.pdf","CW01 – Sprawy organizacyjne, strategia konkurencji"],
+["Cwiczenia/CW03.pdf","CW03 – Identyfikacja i selekcja procesów, łańcuch wartości, meta-mapa"],
+["Cwiczenia/CW04.pdf","CW04 – Opis procesów, KPI, normalizacja"],
+["Cwiczenia/CW05.pdf","CW05 – Modelowanie: schemat blokowy, swimlane"],
+["Cwiczenia/CW06.pdf","CW06 – Kontrola cz. 1: diagram Ishikawy, burza mózgów"],
+["Cwiczenia/CW07.pdf","CW07 – Kontrola cz. 2: ryzyko, HAZOP"],
+["Cwiczenia/CW08.pdf","CW08 – Doskonalenie: ESIA, diagnostyczne vs prognostyczne"],
+["Cwiczenia/CW09.pdf","CW09 – BSC i mapa strategii"],
+["Cwiczenia/CW10.pdf","CW10 – Benchmarking"],
+["Cwiczenia/CW11.pdf","CW11 – Outsourcing"]],
+"📘 Wykłady":[
+["Wyklady/W01.pdf","W01 – Wprowadzenie, definicje i klasyfikacja procesów"],
+["Wyklady/W02.pdf","W02 – Podejście procesowe vs funkcjonalne"],
+["Wyklady/W03.pdf","W03 – Zarządzanie procesowe a zarządzanie procesami"],
+["Wyklady/W04.pdf","W04 – Identyfikacja, selekcja i opis procesów"],
+["Wyklady/W05.pdf","W05 – Modelowanie procesów, notacje"],
+["Wyklady/W06.pdf","W06 – Wdrożenie, ISO 9001, bariery"],
+["Wyklady/W07.pdf","W07 – Kontrola: SPC, karty Shewharta, Six Sigma"],
+["Wyklady/W08.pdf","W08 – Doskonalenie: Kaizen, 5S, BPR"],
+["Wyklady/W09.pdf","W09 – Fale zarządzania procesowego, BPM, paradoks Keena, BSC"],
+["Wyklady/W10.pdf","W10 – Outsourcing w doskonaleniu procesów"]],
+"📎 Dodatkowe":[
+["Dodatkowe/Studium przypadku 1.pdf","Studium przypadku 1 (łańcuch wartości)"],
+["Dodatkowe/Studium przypadku 2.pdf","Studium przypadku 2 – Realizacja zamówienia (AS-IS / AS-BE)"],
+["Dodatkowe/Studium przypadku 4.pdf","Studium przypadku 4 – Jogo (mapa strategii)"],
+["Dodatkowe/Studium przypadku 5.pdf","Studium przypadku 5 – Hotel Blue (outsourcing)"],
+["Dodatkowe/Studium przypadku 5 - arkusz odpowiedzi.pdf","Studium przypadku 5 – arkusz odpowiedzi"],
+["Dodatkowe/Zadanie na aktywność 2 (1).pdf","Zadanie na aktywność 2 – Ekspresowa przesyłka (KPI)"],
+["Dodatkowe/Zadanie na aktywność 4.pdf","Zadanie na aktywność 4 – Doskonalenie obsługi studentów"],
+["Dodatkowe/Zadanie na aktywność 5.pdf","Zadanie na aktywność 5 – Benchmarking"],
+["Dodatkowe/Skrypt do ćwiczeń 10.pdf","Skrypt do ćwiczeń 10"],
+["Dodatkowe/Outsourcing - artykuł.pdf","Artykuł: Outsourcing procesów biznesowych (D. Nadolna)"]]};
+(function(){const b=document.getElementById("filesBox");
+for(const g in FILES){const sec=document.createElement("section");sec.className="sec";
+sec.innerHTML="<h2>"+g+"</h2><ul class='flist'>"+FILES[g].map(([p,t])=>`<li><a href="${encodeURI(p)}" target="_blank" rel="noopener">${t}</a> <small class="src">${p}</small></li>`).join("")+"</ul>";b.appendChild(sec)}})();
 // ---------- mobile: wrap wide tables & diagrams in horizontal scroll ----------
 document.querySelectorAll("table, svg").forEach(el=>{
   if(el.closest(".sc"))return;
