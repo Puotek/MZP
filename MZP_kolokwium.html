@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MZP – ściąga na kolokwium</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#5d6675;--line:#dde1e7;--acc:#2f5fd0;--ok:#1d8a4a;--okbg:#e7f6ed;--bad:#c0392b;--badbg:#fbeaea;--hl:#fff6d6}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:#1d2330;color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0 12px 0 0}
+.tab{background:transparent;border:1px solid #4a5468;color:#dfe5ef;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:14px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:18px}
+.view{display:none}.view.on{display:block}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin-bottom:18px}
+nav.toc a{color:var(--acc);text-decoration:none;margin-right:14px;display:inline-block;font-size:14px}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 22px 18px;margin-bottom:22px}
+section.sec h2{border-bottom:2px solid var(--acc);padding-bottom:6px}
+section.open h2{border-color:#d08a2f}
+h3{margin:18px 0 6px}
+.key{background:var(--hl);border-left:4px solid #e0b100;padding:8px 12px;margin:10px 0;border-radius:4px}
+.warn{background:#fff0e3;border-left:4px solid #d08a2f;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+td,th{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#eef1f6}
+.qs-title{margin-top:22px;font-weight:700;color:var(--acc)}
+.q{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0;background:#fbfcfd}
+.q .qt{font-weight:600;margin-bottom:8px}
+.q .qn{color:var(--mut);font-size:12px;margin-bottom:2px}
+.opt{display:block;padding:6px 8px;border-radius:6px;margin:3px 0;cursor:pointer;border:1px solid transparent}
+.opt:hover{background:#eef2fa}
+.opt input{margin-right:8px}
+.opt.ok{background:var(--okbg);border-color:#9fd3b3}
+.opt.bad{background:var(--badbg);border-color:#e6a9a2}
+.why{display:none;font-size:13.5px;margin:3px 0 2px 26px;color:#333}
+.opt.ok .why,.opt.bad .why,.opt.neutral .why{display:block}
+.tag{font-size:12px;font-weight:700;margin-left:6px}
+.tag.g{color:var(--ok)}.tag.r{color:var(--bad)}
+button.chk{margin-top:8px;background:var(--acc);color:#fff;border:0;padding:6px 14px;border-radius:6px;cursor:pointer}
+button.chk.sec{background:#5d6675}
+.verdict{margin-left:10px;font-weight:700}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);padding:12px;border-radius:8px}
+.big{font-size:15px;padding:8px 18px}
+.score{font-weight:700;font-size:16px}
+svg{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+svg text{font-family:system-ui,Segoe UI,Arial,sans-serif}
+.grid4{display:grid;grid-template-columns:1fr;gap:6px}
+.persp{border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.persp b{display:inline-block;min-width:200px}
+.goal{display:inline-block;border:1px solid #9aa8c4;background:#eef2fa;border-radius:14px;padding:2px 10px;margin:2px 4px;font-size:13.5px}
+.goal.p{background:#fff1c9;border-color:#d8b44a;font-weight:600}
+.mm{display:grid;grid-template-columns:1fr;gap:6px}
+.mm div{border-radius:6px;padding:8px 10px}
+.mm .z{background:#e8eefc}.mm .g{background:#e7f6ed}.mm .w{background:#f3eee6}
+small.src{color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>MZP – kolokwium</h1>
+  <button class="tab on" data-v="mat">📘 Materiały</button>
+  <button class="tab" data-v="cheat">🧾 Ściąga / wzory</button>
+  <button class="tab" data-v="quiz">🎲 Próbne kolokwium (10 losowych)</button>
+  <button class="tab" data-v="all">📋 Wszystkie pytania</button>
+</header>
+<main>
+
+<!-- ================= MATERIAŁY ================= -->
+<div class="view on" id="v-mat">
+<div class="key"><b>Format kolokwium (40 pkt):</b> 10 pytań ABCD jednokrotnego wyboru (po 2 pkt, także z wykładów) + 3 zadania otwarte. Wg osób, które pisały: <b>fishbone (rysowany od zera)</b>, <b>korekta diagramu swimlane</b>, <b>meta-mapa / mapa strategii – opisać, w jakich procesach firma ma być perfekcyjna</b>. Skala: 51–60 = 3,0 … 91–100 = 5,0 (z całego przedmiotu).</div>
+<nav class="toc" id="toc"></nav>
+
+<section class="sec" id="s1"><h2>1. Proces i zarządzanie procesowe</h2>
+<p><b>Proces</b> = zbiór sekwencyjnie powiązanych czynności, które przekształcają elementy <b>wejścia</b> w elementy <b>wyjścia</b>, wnosząc <b>wartość dodaną</b>.</p>
+<h3>6 etapów zarządzania procesowego (cykl)</h3>
+<ol><li><b>Sformułowanie strategii konkurencji</b> – cele i kluczowe czynniki sukcesu.</li>
+<li><b>Identyfikacja, selekcja i opis procesów</b></li>
+<li><b>Modelowanie procesów</b> – schematy, przepływy, odpowiedzialność.</li>
+<li><b>Wdrożenie i realizacja</b></li>
+<li><b>Kontrolowanie realizacji</b> – monitoring, KPI, problemy.</li>
+<li><b>Doskonalenie procesów</b> – usprawnienia → powrót do początku.</li></ol>
+<h3>Podejście funkcjonalne vs procesowe</h3>
+<table><tr><th>Funkcjonalne (Smith, Taylor, Ford, Fayol)</th><th>Procesowe (Hammer, BPR, BPM)</th></tr>
+<tr><td>Podział pracy, specjalizacja, działy. Zalety: prostota, wiedza fachowa, łatwa koordynacja <i>wewnątrz</i> działu. Wady: <b>mentalność silosowa</b>, suboptymalizacja, trudno przypisać odpowiedzialność za wynik, brak elastyczności.</td>
+<td>Organizacja jako system powiązanych procesów zorientowanych na klienta; odpowiedzialność za cały proces (właściciel procesu). Hammer: praca rozbita jak skorupka jajka – „klej” (przeglądy, zatwierdzenia) jest droższy niż skorupka.</td></tr></table>
+<ul><li><b>Zarządzanie procesowe</b> – szerokie, kompleksowe, ciągłe i usystematyzowane stosowanie metod oddziaływania na procesy, by zrealizować cele organizacji i zaspokoić klientów (zewn. i wewn.).</li>
+<li><b>Zarządzanie procesami</b> – <b>wąskie</b> ujęcie: analiza, ocena, sterowanie i kontrola konkretnych procesów.</li>
+<li><b>BPR (reengineering)</b> – Hammer & Champy (1993): <i>fundamentalne przemyślenie od nowa i radykalne przeprojektowanie</i> procesów → przełomowa poprawa (koszt, jakość, serwis, szybkość). 50–70% porażek, głównie czynnik ludzki (opór). Dla firm „w kryzysie”.</li>
+<li><b>Fale:</b> orientacja na jakość i kaizen → BPR → BPM → integracja procesów ze strategią.</li>
+<li><b>ISO 9001:2015</b> – podejście procesowe jako certyfikowany standard (ISO 9000 – terminologia, 9001 – wymagania, 9004 – doskonalenie).</li></ul>
+</section>
+
+<section class="sec" id="s2"><h2>2. Strategia konkurencji (Treacy &amp; Wiersema)</h2>
+<table><tr><th>Strategia</th><th>Istota</th><th>Kluczowe procesy</th></tr>
+<tr><td><b>Doskonałość operacyjna</b></td><td>niskie koszty, atrakcyjna cena, standaryzacja, redukcja złożoności</td><td>produkcja, logistyka, zakupy (np. Ryanair, Lidl, McDonald's)</td></tr>
+<tr><td><b>Przywództwo produktowe</b></td><td>innowacje w produktach, szybkie wprowadzanie na rynek</td><td>B+R, projektowanie, marketing nowości (np. Apple)</td></tr>
+<tr><td><b>Bliski związek (intymność) z klientem</b></td><td>wyjątkowa obsługa przed- i posprzedażowa, długotrwała relacja, nie pojedyncza transakcja</td><td>obsługa klienta, CRM, personalizacja</td></tr></table>
+<p>Trout: „jeśli nie dasz klientom argumentu, uratuje cię tylko bardzo dobra cena”.</p>
+</section>
+
+<section class="sec" id="s3"><h2>3. Identyfikacja, selekcja procesów, meta-mapa, łańcuch wartości</h2>
+<ul><li><b>Identyfikacja</b> = wskazanie i nazwanie procesów (2. krok). Metody: <b>odgórna (top-down)</b> – od strategii do procesów; mocno powiązana ze strategią, wymaga kadry menedżerskiej, ryzyko pominięcia czynności operacyjnych. <b>Oddolna (bottom-up)</b> – od czynności do procesów; czasochłonna, szczegółowa, angażuje zasoby operacyjne.</li>
+<li><b>Selekcja</b> = wybór procesów priorytetowych wg kryteriów (znaczenie dla strategii, wpływ na satysfakcję klienta, koszty/czas, błędy, potencjał automatyzacji) → procesy kluczowe (<i>core</i>).</li>
+<li><b>Meta-mapa procesów</b> = syntetyczne, hierarchiczne przedstawienie <b>wszystkich</b> procesów organizacji („krajobraz procesów”), zwykle w 3 warstwach: <b>zarządcze</b>, <b>główne (podstawowe)</b>, <b>wspierające (pomocnicze)</b>. Nie ma uniwersalnego zestawu – to co w jednej firmie główne, w innej może być wspierające.</li></ul>
+<h3>Łańcuch wartości M.E. Portera</h3>
+<p>Metoda McKinsey (<i>business system</i>), spopularyzowana przez Portera (<i>value chain</i>). Dzieli działania na:</p>
+<table><tr><th>Podstawowe (primary)</th><th>Wspierające (support)</th></tr>
+<tr><td>Logistyka na wejściu → Operacje (produkcja) → Logistyka na wyjściu → Marketing i sprzedaż → Serwis</td>
+<td>Infrastruktura firmy, Zarządzanie zasobami ludzkimi, Badania i rozwój (technologia), Zaopatrzenie</td></tr></table>
+<p><b>Mocne strony</b> procesu = czynniki wewnętrzne poprawiające pozycję kosztową względem konkurentów <i>lub</i> zwiększające <b>willingness-to-pay</b> nabywców. Słabe – odwrotnie. Cel: znaleźć procesy, które najbardziej tworzą przewagę konkurencyjną i zysk.</p>
+</section>
+
+<section class="sec" id="s4"><h2>4. Opis procesu i mierniki (KPI)</h2>
+<p><b>Elementy opisu procesu:</b> nazwa, cel, <b>właściciel procesu</b>, wejścia i wyjścia, etapy/czynności, mierniki (KPI).</p>
+<p><b>KPI</b> – kryteria pozwalające ilościowo określić stopień osiągnięcia celów procesu. Ile? Tyle, ile trzeba; orientacyjnie <b>1–3 na proces</b>.</p>
+<table><tr><th>Wynikowe (lagging)</th><th>Wyprzedzające (leading)</th></tr>
+<tr><td>mierzą efekt (np. liczba kandydatów, wartość grantów); obiektywne, łatwe; ale pokazują przeszłość</td><td>mierzą czynnik sukcesu (np. liczba spotkań w szkołach, liczba złożonych wniosków); prognostyczne; oparte na hipotezach, trudniej zebrać dane</td></tr></table>
+<p><b>Kryteria selekcji mierników:</b> dopasowanie do celu, dostępność danych, obiektywizm, zrozumiałość (poprawia ją normalizacja).</p>
+<p><b>Normalizacja:</b> standaryzacja ((x−średnia)/odch.std), przekształcenia ilorazowe (x / punkt odniesienia), <b>unitaryzacja</b> (zakres 0–1 lub 0–100):</p>
+<div class="key">Stymulanta (im więcej tym lepiej): <b>ZWM = (x − min)/(max − min)</b><br>Destymulanta (im mniej tym lepiej, np. czas, błędy): <b>ZWM = (max − x)/(max − min)</b></div>
+</section>
+
+<section class="sec" id="s5"><h2>5. Modelowanie procesów – schemat blokowy i swimlane</h2>
+<p>Modelowanie = tworzenie formalnych reprezentacji przebiegu działań. Notacje: <b>BPMN 2.0</b> (najpopularniejszy standard biznes+IT), <b>UML Activity</b> (analizy systemowe/IT), <b>EPC</b> (łańcuch zdarzeń i funkcji; ARIS, SAP), <b>schemat blokowy (flowchart)</b>. Narzędzia: Bizagi, ARIS Express, draw.io, Visio, Lucidchart, Camunda.</p>
+<p>Poziomy modeli (wykład): <b>poglądowy</b> (ogólny przebieg) → <b>analityczny</b> (typy działań i zdarzeń, podprocesy) → <b>wykonywalny</b> (wszystko zdefiniowane precyzyjnie).</p>
+<p>Historia flowchartu: 1921 Frank Gilbreth, 1947 ASME, lata 50. informatyka.</p>
+<table><tr><th>Symbol</th><th>Znaczenie</th></tr>
+<tr><td>Owal</td><td>Start / Stop (początek/koniec)</td></tr>
+<tr><td>Prostokąt</td><td>Czynność / operacja (krok procesu)</td></tr>
+<tr><td>Romb</td><td>Decyzja – warunek TAK/NIE</td></tr>
+<tr><td>Równoległobok</td><td>Dane – wejście/wyjście</td></tr>
+<tr><td>Strzałka</td><td>Przepływ sterowania – kierunek</td></tr></table>
+<h3>Zasady (to sprawdzasz przy korekcie!)</h3>
+<ul><li><b>Jeden Start</b>, ale może być <b>kilka zakończeń</b> (sukces / odrzucono / błąd).</li>
+<li>Kierunek czytelny: góra→dół lub lewo→prawo; unikaj skrzyżowań i cofania strzałek.</li>
+<li>Romb ma <b>min. 2 wyjścia</b>, opisane <b>TAK/NIE</b>.</li>
+<li>Każda strzałka łączy dwa bloki logicznie; brak „wiszących” bloków.</li>
+<li><b>Swimlanes</b> (tory odpowiedzialności): każdy tor = osoba/dział/system; czynności w torze wykonuje ta jednostka. Pomagają wykryć <b>przekazania</b> zadań i miejsca opóźnień.</li>
+<li>Jeden proces = jeden schemat; duży proces → podprocesy.</li></ul>
+<p><b>AS-IS</b> = stan obecny, <b>AS-BE / TO-BE</b> = stan docelowy po usprawnieniu.</p>
+</section>
+
+<section class="sec" id="s6"><h2>6. Kontrola procesów: Ishikawa, burza mózgów, SPC</h2>
+<p><b>Kontrolowanie</b> = ciągłe monitorowanie, pomiar i korygowanie działań. Elementy: standardy i wskaźniki → monitorowanie i pomiar → ewaluacja (porównanie ze standardem) → działania korygujące. Narzędzia: KPI, panele/raporty, SPC.</p>
+<h3>Diagram Ishikawy (rybiej ości, przyczynowo-skutkowy)</h3>
+<p>Służy do identyfikacji i analizy <b>przyczyn</b> problemu. Stosowany na etapie <b>ewaluacji</b> (wykryto odchylenie) i <b>działań korygujących</b> (przyczyny źródłowe). „Głowa” = problem (skutek, CO JEST?), „ości” = przyczyny (DLACZEGO TAK JEST?) i podprzyczyny.</p>
+<p><b>Etapy:</b> 1) identyfikacja problemu, 2) główne grupy przyczyn, 3) uszczegółowienie, 4) dyskusja, 5) analiza wyników.</p>
+<table><tr><th>Zasada</th><th>Kategorie</th></tr>
+<tr><td>5M</td><td>Man, Machine, Material, Method, Management</td></tr>
+<tr><td>5M+E</td><td>+ Environment (otoczenie)</td></tr>
+<tr><td>7M</td><td>5M + Milieu (środowisko), Measurement (pomiar)</td></tr>
+<tr><td>8M</td><td>7M + Money (pieniądze)</td></tr></table>
+<p>Man – najbardziej złożona (wiedza, kompetencje, motywacja, przyzwyczajenia); Machine – urządzenia; Material – surowce, półfabrykaty; Method – procedury, instrukcje, normy, prawo; Management – organizacja pracy, motywowanie, kontrola, struktura, kultura.</p>
+<p>Atuty: kompleksowość, uporządkowanie, prostota, hierarchizacja przyczyn, nacisk na eliminację przyczyn.</p>
+<p><b>Burza mózgów</b> – Alex Osborn; „metoda odroczonego wartościowania”. Zasady: nie krytykuj, nie oceniaj, każdy pomysł zapisywany, nawet „zwariowany”, można rozwijać cudze pomysły, mów zwięźle, gdy poproszony.</p>
+<h3>SPC i Six Sigma (wykład)</h3>
+<ul><li><b>SPC</b> = Statistical Process Control. Karty kontrolne <b>Shewharta</b> (lata 20.). Linia centralna = średnia, linie kontrolne = <b>±3σ</b> (99,73% wyrobów w tolerancji, ok. 0,27% braków = ~3/1000).</li>
+<li>Zmienność <b>losowa (naturalna)</b> – nieodłączna; <b>systematyczna (specjalna)</b> – ma wyjaśnialną przyczynę, sygnał rozregulowania (punkt poza liniami, 7 kolejnych punktów po jednej stronie linii centralnej).</li>
+<li><b>Six Sigma</b> – Motorola (1985–87, Bob Galvin, Bill Smith); potem GE; statystyczne, systematyczne obniżanie defektów.</li></ul>
+</section>
+
+<section class="sec" id="s7"><h2>7. Ryzyko, macierz ryzyka, HAZOP</h2>
+<p><b>Ryzyko</b> = możliwość zdarzenia powodującego odchylenie od oczekiwanego wyniku; obejmuje <b>prawdopodobieństwo</b> i <b>skutki</b>. Zarządzanie ryzykiem: rozpoznanie → ocena → sterowanie → kontrola.</p>
+<p><b>Macierz ryzyka</b>: oś prawdopodobieństwo × oś skutki (3×3 lub 5×5); poziom ryzyka = P × S; najwyższe ryzyka → działania zapobiegawcze.</p>
+<p><b>HAZOP</b> (Hazard and Operability Study) – metoda z inżynierii procesów (chemia, energetyka), używana też w biznesie do identyfikacji zagrożeń i problemów operacyjnych. Kolumny matrycy:</p>
+<table><tr><th>Nr</th><th>Możliwe odchylenie</th><th>Przyczyna</th><th>Skutki</th><th>Środki bezpieczeństwa (co robić gdy wystąpi)</th><th>Wymagane działania (by nie wystąpiło)</th><th>Ryzyko (W/N…)</th></tr>
+<tr><td>1</td><td>Wysłanie złego produktu</td><td>błąd pracownika</td><td>zwrot, koszty, spadek satysfakcji</td><td>ponowna wysyłka</td><td>skanowanie kodów, podwójna weryfikacja</td><td>+</td></tr></table>
+<p><b>TQM</b> – zasady: klient zewnętrzny i wewnętrzny, nieustanne usprawnienia, kontrola procesów pracy, wyszukiwanie problemów, zapobieganie problemom, przywództwo i praca zespołowa.</p>
+</section>
+
+<section class="sec" id="s8"><h2>8. Doskonalenie procesów</h2>
+<p>Doskonalenie może być <b>ciągłe/stopniowe</b> (małe kroki – kaizen) albo <b>skokowe/radykalne</b> (przełom, innowacja – BPR).</p>
+<table><tr><th>Diagnostyczne</th><th>Prognostyczne</th></tr>
+<tr><td>Ocena <b>stanu istniejącego</b>, wykrycie dysfunkcji, usprawnienia. Opiera się na danych, przyczynach źródłowych, <b>ESIA</b>, kolektywizm.</td>
+<td>Projektowanie <b>w oderwaniu od istniejących rozwiązań</b> (greenfield): system idealny → ograniczenia → warianty kompromisowe → wybór → wdrożenie → kontrola. Digital-first, benchmarki, „ostry indywidualizm”.</td></tr></table>
+<div class="key"><b>ESIA</b> = <b>E</b>liminate (czas oczekiwania, transport wewn., zbędne zapasy, wady, kontrole, uzgodnienia, dublowanie) → <b>S</b>implify (procedury, formularze, przepływ informacji) → <b>I</b>ntegrate (zadania, działy) → <b>A</b>utomate (działania niebezpieczne, trudne, brudne, nudne; przetwarzanie danych).</div>
+<p><b>Trójkąt Nadlera</b>: od systemu absolutnie idealnego (nierealny) → perspektywiczny idealny → technicznie osiągalny idealny → <b>zaprojektowany metodą prognostyczną</b> → udoskonalony metodą diagnostyczną → system dotychczasowy. Prognostyczne daje lepszy (bliżej ideału) system niż diagnostyczne.</p>
+<p>Pytania prognostyczne systemu idealnego: cel (po co?), materiał (z czego?), wytwór (co?), kolejność (kiedy?), miejsce (gdzie?), sprzęt (czym?), sposób (jak?).</p>
+<h3>Kaizen (wykład)</h3>
+<ul><li>Masaaki Imai; drobne, stopniowe, częste usprawnienia; „kreatywność zamiast pieniędzy”.</li>
+<li><b>Gemba</b> – miejsce, gdzie tworzy się wartość (hala, punkt kontaktu z klientem). Problem → idź do gemba, obserwuj genbutsu, 5 Why, standaryzuj.</li>
+<li>3 filary: standardy, organizacja miejsca pracy (5S), eliminacja marnotrawstwa (<b>muda</b>).</li>
+<li><b>5S</b>: Seiri – selekcja, Seiton – systematyka, Seiso – sprzątanie, Seiketsu – standaryzacja, Shitsuke – samodyscyplina.</li></ul>
+<p><b>Paradoks Keena</b>: doskonalenie procesów samo w sobie nie gwarantuje poprawy wyników finansowych – musi być powiązane ze strategią („doing well <i>right things</i>”).</p>
+</section>
+
+<section class="sec" id="s9"><h2>9. Zrównoważona Karta Wyników (BSC) i mapa strategii</h2>
+<p><b>BSC</b> – Kaplan &amp; Norton (HBR 1992). Patrzy na organizację z <b>4 perspektyw</b> (równoważenie, chroni przed suboptymalizacją):</p>
+<table><tr><th>Perspektywa</th><th>Pytanie</th></tr>
+<tr><td>Finansowa</td><td>Jakie rezultaty finansowe, by spełnić oczekiwania właścicieli?</td></tr>
+<tr><td>Klientów</td><td>Jak usatysfakcjonujemy klientów, by osiągnąć cele finansowe? (udział w rynku, lojalność, satysfakcja, nowi klienci, <b>propozycja wartości</b>)</td></tr>
+<tr><td>Procesów (wewnętrznych)</td><td><b>W jakich procesach musimy osiągnąć perfekcję</b>, by zaspokoić klientów i cele finansowe?</td></tr>
+<tr><td>Wiedzy i rozwoju</td><td>Jak rozwijać kapitał ludzki, informacyjny (IT) i organizacyjny, by osiągnąć perfekcję w procesach?</td></tr></table>
+<p><b>Mapa strategii</b> – opis strategii na architekturze BSC, wizualizuje <b>związki przyczynowo-skutkowe</b> między celami (wewnątrz i między perspektywami). Strzałki idą od dołu (przyczyna) do góry (skutek).</p>
+<div class="key"><b>„Teoria Z” (czytamy od dołu, dla firm):</b> „Jeżeli będziemy mieli właściwy personel i systemy (wiedza i rozwój) … będziemy robili dobrze właściwe rzeczy (procesy) … wówczas klienci będą zadowoleni (klienci) … i dzięki temu nasz biznes odniesie sukces (finanse).”<br><b>Non-profit:</b> na górze <b>klienci/beneficjenci</b>, finanse na dole („jeśli będziemy potrafili zdobywać środki i oszczędnie nimi gospodarować…”).</div>
+<p>Bariery wdrażania strategii: zrozumienia (5% pracowników rozumie strategię), motywacji (25% firm wiąże wynagrodzenia menedżerów ze strategią), zasobów (60% nie łączy budżetu ze strategią), uwagi (85% zarządów &lt;1h/mies. o strategii).</p>
+<p>Konstrukcja mapy: cel główny w szczytowej perspektywie → inne cele tej perspektywy i powiązania → test zupełności i spójności → kolejna perspektywa w dół.</p>
+</section>
+
+<section class="sec" id="s10"><h2>10. Benchmarking</h2>
+<p><b>Benchmark</b> – punkt orientacyjny geodety. <b>Benchmarking</b> – ciągłe porównywanie procesów/produktów z najlepszymi, by ustalić ambitne, ale realistyczne cele (Camp, Balm, Kearns – Xerox).</p>
+<p><b>Etapy:</b> 1) cele, 2) kwestionariusz, 3) wybór benchmarków, 4) zbieranie danych, 5) porównania, 6) ocena i przyczyny różnic (luki), 7) działania usprawniające. W rekonstrukcji: AS-IS → pomiar → porównanie (luka) → TO-BE → wdrożenie.</p>
+<table><tr><th>Rodzaj</th><th>Z kim</th><th>+</th><th>−</th></tr>
+<tr><td>Wewnętrzny</td><td>w obrębie własnej firmy/sieci</td><td>łatwy dostęp do danych, łatwe wdrożenie</td><td>ograniczone pole innowacji</td></tr>
+<tr><td>Konkurencyjny (zewnętrzny)</td><td>najlepsi konkurenci z branży</td><td>porównywalność, równanie do najlepszych</td><td>trudny dostęp do danych, powielanie zawężonych rozwiązań branżowych</td></tr>
+<tr><td>Funkcjonalny</td><td>firmy wzorcowe <b>spoza branży</b> w danej funkcji (np. dystrybucja, windykacja)</td><td>innowacyjne rozwiązania, względnie łatwy dostęp do danych</td><td>trudne wdrażanie, nieprzystawalność</td></tr></table>
+<p><b>Etyka:</b> legalności, wymiany (dajesz tyle, ile chcesz dostać), poufności, wykorzystania (dane tylko do doskonalenia).</p>
+</section>
+
+<section class="sec" id="s11"><h2>11. Outsourcing</h2>
+<ul><li>Przekazanie odpowiedzialności za realizację wybranych procesów <b>podmiotowi zewnętrznemu</b>, który ponosi ryzyko i odpowiedzialność. Ekonomicznie: <b>zamiana kosztów stałych na zmienne</b>.</li>
+<li>Teoria kosztów transakcyjnych: <b>rynek</b> (outsourcing) vs <b>hierarchia</b> (robimy sami). <b>K<sub>out</sub> = K<sub>usługi</sub> + K<sub>transakcyjne</sub></b>; opłaca się gdy K<sub>out</sub> &lt; K<sub>wewnętrzne</sub>.</li>
+<li>Motywy: obniżka kosztów, poprawa jakości, zmniejszenie ryzyka, koncentracja na <b>core business</b>. Drucker (lata 50/60), Kodak→IBM (1989), EDS Rossa Perota (1962).</li>
+<li>Kiedy niekorzystny: trudna kontrola jakości, dostawca-monopolista, wyciek informacji, koszty zmiany dostawców, uzależnienie.</li>
+<li>Procesy zarządcze (wysoki koszt, duży wpływ) – rzadko outsourcowane.</li></ul>
+<table><tr><th></th><th>Kapitałowy</th><th>Kontraktowy</th></tr>
+<tr><td>Istota</td><td>wydzielenie do <b>spółki-córki</b> (zależnej kapitałowo)</td><td>zlecenie <b>niezależnemu</b> podmiotowi na podstawie umowy; własny zespół i majątek likwidowane</td></tr>
+<tr><td>Kontrola</td><td>wysoka</td><td>ograniczona (umowa, KPI)</td></tr>
+<tr><td>Elastyczność</td><td>mniejsza</td><td>większa (zmiana dostawcy)</td></tr>
+<tr><td>Koszty początkowe / horyzont</td><td>wysokie / długoterminowy</td><td>niskie / krótko- i średnioterminowy</td></tr></table>
+<p>Wzory (case Hotel Blue): Zysk = Przychody − Koszty; Produktywność aktywów = Przychody/Aktywa; <b>ROS</b> = Zysk/Przychody×100%; <b>ROA</b> = Zysk/Aktywa×100%.</p>
+</section>
+
+<!-- ====== ZADANIA OTWARTE ====== -->
+<section class="sec open" id="o1"><h2>✍️ Zadanie otwarte A – Diagram Ishikawy (fishbone) od zera</h2>
+<div class="warn"><b>Przykładowe polecenie:</b> „Jesteś właścicielem restauracji fast food serwującej burgery. Klienci skarżą się na obniżającą się jakość posiłków. Wykorzystując zasadę <b>5M+E</b>, wskaż główne przyczyny i podprzyczyny niskiej jakości burgerów (narysuj diagram). Zaproponuj działania naprawcze.”</div>
+<p><b>Co musi być na rysunku:</b></p>
+<ol><li><b>Głowa ryby (po prawej)</b> – sformułowany problem/skutek („Niska jakość burgerów”).</li>
+<li><b>Kręgosłup</b> – pozioma strzałka do głowy.</li>
+<li><b>Ości główne</b> = kategorie przyczyn wg zasady podanej w poleceniu (5M+E → 6 ości: Człowiek, Maszyna, Materiał, Metoda, Zarządzanie, Otoczenie). Jeśli polecenie nie podaje – weź 5M+E i napisz to.</li>
+<li><b>Podprzyczyny</b> – min. 2 na każdą ość, konkretne i dopasowane do kategorii (np. „brak szkoleń” to Człowiek/Zarządzanie, a nie Maszyna).</li>
+<li>Jeśli polecenie każe – lista działań naprawczych (najlepiej przypisanych do przyczyn).</li></ol>
+<h3>Przykładowe rozwiązanie</h3>
+<svg viewBox="0 0 900 420" id="fish"></svg>
+<p><b>Działania naprawcze (np. z burzy mózgów):</b> szkolenia i karta standardu przygotowania burgera (Człowiek/Metoda); harmonogram kalibracji i przeglądów grilla (Maszyna); audyt i zmiana dostawcy mięsa, kontrola dat (Materiał); dodatkowa zmiana w godzinach szczytu, check-lista jakości przy wydawaniu (Zarządzanie); klimatyzacja i lepsze chłodzenie składników (Otoczenie); zbieranie opinii klientów i KPI „% reklamacji”.</p>
+<p><b>Dlaczego to dobre rozwiązanie:</b> problem jest sformułowany jako skutek (nie jako przyczyna), kategorie wynikają z zasady 5M+E podanej w poleceniu, każda podprzyczyna pasuje do swojej kategorii i odpowiada na pytanie „dlaczego?”, a działania wynikają bezpośrednio z przyczyn. Typowe błędy, za które się traci punkty: brak głowy/problemu, mieszanie kategorii, wpisywanie rozwiązań zamiast przyczyn na ościach, tylko 1 poziom (brak podprzyczyn).</p>
+</section>
+
+<section class="sec open" id="o2"><h2>✍️ Zadanie otwarte B – Korekta diagramu swimlane</h2>
+<div class="warn"><b>Przykładowe polecenie:</b> „Na rysunku przedstawiono diagram przepływu (z torami odpowiedzialności) procesu realizacji zamówienia. Wskaż błędy w diagramie i narysuj/opisz jego poprawioną wersję.”</div>
+<p><b>Na co patrzeć (checklista):</b> ① ile jest symboli Start (ma być 1) ② czy jest Stop / każda ścieżka się kończy ③ czy decyzje są rombami z ≥2 wyjściami opisanymi TAK/NIE ④ czy czynności są w <b>torze tej jednostki, która je wykonuje</b> ⑤ czy nie brakuje strzałek / nie ma „wiszących” bloków ⑥ czy symbole są właściwe (owal/prostokąt/romb/równoległobok) ⑦ kierunek przepływu, pętle powrotu (np. „uzupełnij dane → wróć do weryfikacji”) ⑧ czy kolejność jest logiczna względem opisu.</p>
+<h3>Przykład błędnego diagramu</h3>
+<svg viewBox="0 0 920 310" id="swBad"></svg>
+<table><tr><th>#</th><th>Błąd</th><th>Poprawka</th></tr>
+<tr><td>1</td><td>Dwa symbole Start (w torze Klient i Sprzedaż)</td><td>Jeden Start – w torze Klient (proces zaczyna się złożeniem zamówienia)</td></tr>
+<tr><td>2</td><td>Brak strzałki „Złóż zamówienie” → „Przyjmij zamówienie” (przekazanie między torami)</td><td>Dodać strzałkę przechodzącą do toru Sprzedaż</td></tr>
+<tr><td>3</td><td>Decyzja „Towar dostępny?” narysowana jako prostokąt z jednym, nieopisanym wyjściem</td><td>Romb z dwoma wyjściami: TAK → kompletacja; NIE → „Poinformuj klienta o terminie / anuluj” + osobny koniec</td></tr>
+<tr><td>4</td><td>„Wystaw fakturę” w torze Magazyn</td><td>Przenieść do toru Sprzedaż (fakturę wystawia dział sprzedaży)</td></tr>
+<tr><td>5</td><td>Brak symbolu Stop – proces się „urywa”</td><td>Dodać owal Stop po dostarczeniu / po fakturze; ścieżka NIE też musi mieć koniec</td></tr></table>
+<h3>Przykład poprawnego diagramu (case z ćwiczeń: obsługa zgłoszenia awarii IT)</h3>
+<svg viewBox="0 0 1220 340" id="swGood"></svg>
+<p><b>Dlaczego jest poprawny:</b> jeden Start, jeden koniec; każda decyzja to romb z dwoma opisanymi wyjściami; pętle wracają do właściwego kroku (brak danych → uzupełnienie → ponowna weryfikacja; problem dalej występuje → ponowna diagnoza); każda czynność jest w torze osoby, która ją wykonuje (użytkownik zgłasza i sprawdza, IT rejestruje/diagnozuje/zamyka, serwis naprawia); przejścia między torami pokazują przekazania – to miejsca potencjalnych opóźnień, które w wersji AS-BE warto ograniczać (ESIA).</p>
+
+<h3>Wariant 2: korekta = USPRAWNIENIE procesu (AS-IS → AS-BE)</h3>
+<div class="warn"><b>Przykładowe polecenie:</b> „Na diagramie przedstawiono proces realizacji zamówienia w wersji AS-IS. Zidentyfikuj jego ograniczenia (wąskie gardła) i zaproponuj usprawnioną wersję AS-BE (narysuj lub opisz). Uzasadnij zmiany.” (Tak wyglądało Studium przypadku 2.)</div>
+<p><b>Czego szukać na diagramie AS-IS:</b></p>
+<ul>
+<li>dużo <b>przejść między torami</b>, czyli przekazań: każde to czekanie i ryzyko zgubienia informacji;</li>
+<li><b>ręczne przepisywanie</b> danych, papier, wydruki, telefony i e-maile;</li>
+<li><b>zbędne akceptacje</b>, kontrole i podpisy (np. kierownik zatwierdza każde zamówienie);</li>
+<li><b>dublowanie</b> czynności, np. te same dane wpisywane do kilku narzędzi;</li>
+<li><b>pętle powrotu</b> (poprawki, uzupełnienia) wynikające z braku walidacji danych;</li>
+<li>klient <b>bez informacji o statusie</b>, przez co dzwoni i odrywa pracowników od pracy.</li>
+</ul>
+<p>Każdą zmianę uzasadniamy <b>modelem ESIA</b>: <b>E</b>liminacja (usuń zbędne kroki), <b>S</b>implify, czyli uproszczenie (scal i uprość kroki), <b>I</b>ntegracja (połącz dane i systemy), <b>A</b>utomatyzacja (zautomatyzuj powtarzalne czynności). Warto też podać KPI, po których poznamy efekt.</p>
+<h3>AS-IS (pomarańczowe numery = problemy)</h3>
+<svg viewBox="0 0 1100 360" id="swAsIs"></svg>
+<h3>AS-BE (zielone numery = usprawnienia)</h3>
+<svg viewBox="0 0 1000 270" id="swAsBe"></svg>
+<table><tr><th>#</th><th>Problem w AS-IS</th><th>Usprawnienie w AS-BE</th><th>ESIA</th></tr>
+<tr><td>1</td><td>Zamówienie przychodzi e-mailem, a sprzedawca ręcznie przepisuje je do systemu (błędy, czas)</td><td>Formularz online, automatyczna rejestracja i walidacja pól</td><td>Eliminacja + Automatyzacja</td></tr>
+<tr><td>2</td><td>Sprzedawca dzwoni do magazynu, a magazyn ręcznie sprawdza stan (2 przekazania)</td><td>Stany magazynowe widoczne w systemie (integracja z WMS), decyzja „dostępny?” podejmowana automatycznie</td><td>Integracja</td></tr>
+<tr><td>3</td><td>Wydruk i akceptacja kierownika przy każdym zamówieniu (wąskie gardło)</td><td>Automatyczna akceptacja według reguł; kierownik zatwierdza tylko zamówienia powyżej limitu</td><td>Eliminacja + Uproszczenie</td></tr>
+<tr><td>4</td><td>Ponowne wpisanie danych do arkusza magazynowego (dublowanie)</td><td>Jedna wspólna baza danych, magazyn dostaje zlecenie z systemu</td><td>Eliminacja + Integracja</td></tr>
+<tr><td>5</td><td>Klient dzwoni z pytaniem o status, co odrywa pracowników od pracy</td><td>Automatyczne powiadomienia e-mail lub SMS i numer do śledzenia przesyłki</td><td>Automatyzacja</td></tr>
+<tr><td>6</td><td>Faktura wystawiana ręcznie, po wysyłce</td><td>Faktura generowana automatycznie razem z wysyłką</td><td>Automatyzacja</td></tr></table>
+<p><b>Dlaczego to dobre rozwiązanie:</b></p>
+<ul>
+<li>W AS-BE są 3 tory zamiast 4. Tor kierownika znika, a jego rolę przejmuje system.</li>
+<li>Przekazań między ludźmi jest dużo mniej, a ręczne przepisywanie, telefony i wydruki znikają.</li>
+<li>Diagram dalej jest poprawny formalnie: jeden start, decyzja „dostępny?” jako romb z wyjściami TAK/NIE, każda ścieżka ma koniec.</li>
+<li>Efekt mierzymy KPI: czas realizacji zamówienia (h), % zamówień z błędami, % dostaw na czas, liczba zapytań klientów o status.</li>
+</ul>
+<p>Na kolokwium wystarczy poprawiony rysunek albo lista zmian w postaci „problem → usprawnienie → zasada ESIA”. Nie usuwaj kroków, które są niezbędne, np. wymaganych podpisów czy faktury: takie kroki <i>automatyzujemy lub upraszczamy</i>, a nie wyrzucamy.</p>
+</section>
+
+<section class="sec open" id="o3"><h2>✍️ Zadanie otwarte C – Meta-mapa / mapa strategii: „które procesy mają być perfekcyjne?”</h2>
+<div class="warn"><b>Przykładowe polecenie (wg relacji):</b> „Na podstawie przedstawionej mapy (strategii) firmy X opisz, w jakich procesach firma musi osiągnąć perfekcję (i dlaczego).” Może też paść wariant z meta-mapą procesów: „wskaż procesy główne / wspierające / zarządcze”.</div>
+<p><b>Klucz:</b> pytanie „w jakich procesach musimy osiągnąć perfekcję?” to <b>dokładnie pytanie perspektywy procesów w BSC</b>. Odpowiedź = cele z warstwy <b>procesów wewnętrznych</b> na mapie, uzasadnione łańcuchem przyczynowo-skutkowym („teoria Z”): co je umożliwia (wiedza i rozwój, poniżej) i na które cele klientów i finansowe wpływają (powyżej). Warto też wskazać strategię konkurencji (Treacy &amp; Wiersema), z której wynika ten wybór.</p>
+<h3>Przykładowa dana mapa strategii (firma produkująca odzież sportową)</h3>
+<div class="grid4">
+<div class="persp"><b>FINANSOWA</b> <span class="goal">Wzrost rentowności</span> <span class="goal">Wzrost przychodów</span> <span class="goal">Poprawa efektywności kosztowej</span></div>
+<div class="persp"><b>KLIENTÓW</b> <span class="goal">Pozyskanie nowych klientów</span> <span class="goal">Lojalność klientów</span> <span class="goal">Wysoka jakość</span> <span class="goal">Atrakcyjny design i częste nowości</span> <span class="goal">Wiodąca marka</span></div>
+<div class="persp"><b>PROCESÓW</b> <span class="goal p">Unowocześnić projektowanie nowych produktów</span> <span class="goal p">Przyspieszyć rozwój (time-to-market)</span> <span class="goal p">Pozyskać najlepszych dostawców</span> <span class="goal p">Optymalizować łańcuch dostaw</span> <span class="goal p">Budować reputację wiodącego producenta</span></div>
+<div class="persp"><b>WIEDZY I ROZWOJU</b> <span class="goal">Gotowość kluczowych stanowisk (kompetencje)</span> <span class="goal">Wdrożyć system ERP</span> <span class="goal">Zespoły międzyfunkcjonalne, kultura zarządzania projektami</span></div>
+</div>
+<small class="src">Na podstawie przykładu mapy strategii z ćwiczeń (CW09). Na rysunku strzałki biegną od dołu do góry.</small>
+<h3>Przykładowa odpowiedź</h3>
+<p>Firma realizuje strategię <b>przywództwa produktowego</b> (cele klientów: design, częste nowości, wiodąca marka). Procesy, w których musi być perfekcyjna, to cele z perspektywy procesów:</p>
+<ol><li><b>Projektowanie nowych produktów</b> i <b>szybki rozwój (wprowadzanie na rynek)</b> – bezpośrednio dają „atrakcyjny design i częste nowości”, co przyciąga nowych klientów → wzrost przychodów.</li>
+<li><b>Pozyskiwanie najlepszych dostawców</b> – warunkuje „wysoką jakość” → lojalność klientów.</li>
+<li><b>Optymalizacja łańcucha dostaw</b> – pozwala szybko dostarczać nowości i obniża koszty → efektywność kosztowa.</li>
+<li><b>Budowa reputacji / marki</b> (marketing) – „wiodąca marka” → nowi klienci.</li></ol>
+<p>Perfekcję w tych procesach umożliwiają cele z perspektywy wiedzy i rozwoju: kompetentne kluczowe stanowiska, ERP, zespoły międzyfunkcjonalne. <b>Teoria Z:</b> „Jeżeli będziemy mieli kompetentny personel, ERP i kulturę projektową, to będziemy dobrze projektować i szybko wprowadzać nowe produkty z najlepszych materiałów; wówczas klienci docenią design, jakość i markę, i dzięki temu wzrosną przychody i rentowność.”</p>
+<p><b>Dlaczego tak:</b> prowadzący pyta o perspektywę procesów, a ocenia się (a) poprawne wskazanie celów z tej warstwy, (b) uzasadnienie przyczynowo-skutkowe w górę i w dół mapy, (c) powiązanie ze strategią konkurencji. Błąd: wypisywanie celów finansowych lub klientów jako „procesów”.</p>
+<h3>Wariant: meta-mapa procesów</h3>
+<div class="mm"><div class="z"><b>Procesy zarządcze:</b> planowanie strategiczne, zarządzanie finansami i budżetem, zarządzanie jakością, controlling</div>
+<div class="g"><b>Procesy główne (tworzą wartość dla klienta):</b> projektowanie → zaopatrzenie w materiały → produkcja → dystrybucja i sprzedaż → obsługa posprzedażowa</div>
+<div class="w"><b>Procesy wspierające:</b> HR (rekrutacja, szkolenia), IT, księgowość, administracja, utrzymanie ruchu</div></div>
+<p>Jeżeli polecenie dotyczy meta-mapy procesów i pyta o „perfekcyjne/kluczowe” procesy: wskazujemy <b>procesy główne najmocniej związane ze strategią konkurencji</b> (przywództwo produktowe → projektowanie/B+R; doskonałość operacyjna → produkcja, logistyka; bliskość z klientem → sprzedaż i obsługa klienta) i uzasadniamy, że to one tworzą propozycję wartości/przewagę konkurencyjną (łańcuch wartości Portera). Pamiętaj: klasyfikacja zależy od firmy – np. dystrybucja w firmie kurierskiej jest główna, w biurze rachunkowym wcale.</p>
+</section>
+</div>
+
+<!-- ================= ŚCIĄGA ================= -->
+<div class="view" id="v-cheat">
+<section class="sec"><h2>🐟 Fishbone – ości (kategorie przyczyn)</h2>
+<table><tr><th>Zasada</th><th>Ości</th></tr>
+<tr><td><b>5M</b></td><td>Man (Człowiek), Machine (Maszyna), Material (Materiał), Method (Metoda), Management (Zarządzanie)</td></tr>
+<tr><td><b>5M+E</b> ⭐ (było na ćwiczeniach)</td><td>5M + Environment (Otoczenie)</td></tr>
+<tr><td><b>7M</b></td><td>5M + Milieu (Środowisko) + Measurement (Pomiar)</td></tr>
+<tr><td><b>8M</b></td><td>7M + Money (Pieniądze)</td></tr></table>
+<table><tr><th>Ość</th><th>Co tam wpisać (przykłady podprzyczyn)</th></tr>
+<tr><td>Człowiek</td><td>brak szkoleń, doświadczenia, umiejętności; niska motywacja; zmęczenie, pośpiech, nieuwaga, złe nawyki</td></tr>
+<tr><td>Maszyna</td><td>awarie, stary sprzęt, zła kalibracja, rzadka konserwacja, niska wydajność, braki w IT/oprogramowaniu</td></tr>
+<tr><td>Materiał</td><td>niska jakość surowców, nieświeże/wadliwe półprodukty, złe przechowywanie lub transport, zły dostawca</td></tr>
+<tr><td>Metoda</td><td>brak procedur, instrukcji lub receptur; nieaktualne normy; zła kolejność czynności; przepisy</td></tr>
+<tr><td>Zarządzanie</td><td>zła organizacja pracy, za mało personelu, brak kontroli, słabe motywowanie i komunikacja, kultura organizacyjna</td></tr>
+<tr><td>Otoczenie</td><td>warunki zewnętrzne: temperatura, hałas, sezonowość, konkurencja, rynek, regulacje, dostawcy</td></tr>
+<tr><td>Pomiar (7M)</td><td>złe narzędzia pomiaru, brak KPI, błędne dane</td></tr>
+<tr><td>Środowisko/Milieu (7M)</td><td>warunki na stanowisku pracy, atmosfera</td></tr>
+<tr><td>Pieniądze (8M)</td><td>za mały budżet, cięcia kosztów, brak inwestycji</td></tr></table>
+<p><b>Konstrukcja:</b> głowa po prawej = PROBLEM (skutek) → kręgosłup → ości = kategorie → podprzyczyny (min. 2 na ość). Etapy: problem → główne grupy przyczyn → uszczegółowienie → dyskusja → analiza.</p></section>
+
+<section class="sec"><h2>🔢 Wzory</h2>
+<h3>Normalizacja mierników (KPI)</h3>
+<table><tr><th>Metoda</th><th>Wzór</th></tr>
+<tr><td>Unitaryzacja – <b>stymulanta</b> (więcej = lepiej, np. sprzedaż, % na czas)</td><td><b>ZWM = (xᵢ − min) / (max − min)</b> &nbsp;(×100 → skala 0–100)</td></tr>
+<tr><td>Unitaryzacja – <b>destymulanta</b> (mniej = lepiej, np. czas, błędy, koszty)</td><td><b>ZWM = (max − xᵢ) / (max − min)</b> &nbsp;(×100)</td></tr>
+<tr><td>Standaryzacja</td><td>(x − średnia) / odchylenie standardowe</td></tr>
+<tr><td>Przekształcenie ilorazowe</td><td>x / punkt odniesienia (min, średnia lub max)</td></tr></table>
+<p>min można przyjąć jako wartość wyjściową, max jako wartość docelową. <i>Przykład:</i> czas dostawy, start 5 dni (max), cel 1 dzień (min), obecnie 2 dni → (5−2)/(5−1) = 0,75 → 75%.</p>
+<h3>Ryzyko</h3>
+<p><b>Poziom ryzyka = Prawdopodobieństwo × Skutki</b> (np. skala 1–5 × 1–5 → 1–25; macierz 3×3 lub 5×5).</p>
+<h3>Outsourcing</h3>
+<table><tr><td>Koszt outsourcingu</td><td><b>K<sub>out</sub> = K<sub>usługi</sub> + K<sub>transakcyjne</sub></b>; opłaca się, gdy <b>K<sub>out</sub> &lt; K<sub>wewnętrzne</sub></b></td></tr>
+<tr><td>Zysk / strata</td><td>Przychody ze sprzedaży − Koszty całkowite</td></tr>
+<tr><td>Produktywność aktywów</td><td>Przychody / Aktywa</td></tr>
+<tr><td>ROS (rentowność sprzedaży)</td><td>Zysk / Przychody × 100%</td></tr>
+<tr><td>ROA (rentowność aktywów)</td><td>Zysk / Aktywa × 100%</td></tr></table>
+<h3>Benchmarking – luka</h3>
+<p><b>Luka = wartość nasza − wartość wzorca</b> (dla wartości w % podajemy ją w <b>p.p.</b>). Np. czas 48 h vs 24 h → +24 h; dostawy na czas 88% vs 97% → −9 p.p.</p>
+<h3>SPC</h3>
+<p>Granice kontrolne = średnia <b>± 3σ</b> → 99,73% w tolerancji, ok. 0,27% braków (~3/1000). σ = √wariancji, wariancja = średnia z (xᵢ − x̄)². Sygnał rozregulowania: punkt poza granicami albo 7 kolejnych punktów po jednej stronie linii centralnej.</p></section>
+
+<section class="sec"><h2>📌 Listy do zapamiętania</h2>
+<table>
+<tr><td><b>Etapy zarządzania procesowego</b></td><td>strategia → identyfikacja, selekcja i opis → modelowanie → wdrożenie → kontrola → doskonalenie</td></tr>
+<tr><td><b>Treacy &amp; Wiersema</b></td><td>doskonałość operacyjna · przywództwo produktowe · bliski związek z klientem</td></tr>
+<tr><td><b>Meta-mapa</b></td><td>procesy zarządcze · główne · wspierające</td></tr>
+<tr><td><b>Porter – działania podstawowe</b></td><td>logistyka na wejściu · operacje · logistyka na wyjściu · marketing i sprzedaż · serwis</td></tr>
+<tr><td><b>Porter – działania wspierające</b></td><td>infrastruktura · HR · B+R (technologia) · zaopatrzenie</td></tr>
+<tr><td><b>Opis procesu</b></td><td>nazwa · cel · właściciel · wejścia i wyjścia · etapy · KPI (1–3)</td></tr>
+<tr><td><b>Kryteria doboru KPI</b></td><td>dopasowanie do celu · dostępność · obiektywizm · zrozumiałość</td></tr>
+<tr><td><b>Symbole schematu blokowego</b></td><td>owal = start/stop · prostokąt = czynność · romb = decyzja · równoległobok = dane · strzałka = przepływ</td></tr>
+<tr><td><b>Swimlane – checklista</b></td><td>1 start · ≥1 koniec · romb z wyjściami TAK/NIE · czynność we właściwym torze · brak wiszących bloków · właściwe symbole</td></tr>
+<tr><td><b>HAZOP – kolumny</b></td><td>nr · odchylenie · przyczyna · skutki · środki bezpieczeństwa (gdy wystąpi) · wymagane działania (żeby nie wystąpiło) · ryzyko</td></tr>
+<tr><td><b>ESIA</b></td><td>Eliminate · Simplify · Integrate · Automate (automatyzujemy działania niebezpieczne, trudne, brudne, nudne)</td></tr>
+<tr><td><b>Prognostyczne – kroki</b></td><td>cel → system idealny → ograniczenia → warianty kompromisowe → wybór → wdrożenie → kontrola</td></tr>
+<tr><td><b>5S</b></td><td>selekcja · systematyka · sprzątanie · standaryzacja · samodyscyplina</td></tr>
+<tr><td><b>BSC – perspektywy (od góry)</b></td><td>finansowa · klientów · procesów („w czym perfekcja?”) · wiedzy i rozwoju. W organizacji non-profit na górze są klienci.</td></tr>
+<tr><td><b>Teoria Z</b></td><td>Jeżeli będziemy mieli właściwy personel i systemy → będziemy robili dobrze właściwe rzeczy → klienci będą zadowoleni → biznes odniesie sukces</td></tr>
+<tr><td><b>Benchmarking – etapy</b></td><td>cele → kwestionariusz → wybór benchmarków → dane → porównanie → ocena luk → wdrożenie</td></tr>
+<tr><td><b>Benchmarking – rodzaje</b></td><td>wewnętrzny · konkurencyjny · funkcjonalny (spoza branży)</td></tr>
+<tr><td><b>Etyka benchmarkingu</b></td><td>legalność · wymiana · poufność · wykorzystanie</td></tr>
+<tr><td><b>Outsourcing</b></td><td>kapitałowy (spółka-córka, większa kontrola) vs kontraktowy (umowa, większa elastyczność)</td></tr>
+<tr><td><b>Autorzy</b></td><td>Hammer i Champy – BPR · Kaplan i Norton – BSC · Treacy i Wiersema – strategie · Porter – łańcuch wartości (McKinsey) · Ishikawa – fishbone · Osborn – burza mózgów · Imai – kaizen · Shewhart – karty kontrolne · Motorola – Six Sigma · Gilbreth – schemat blokowy · Keen – paradoks · Nadler – trójkąt</td></tr>
+</table></section>
+</div>
+
+<!-- ================= QUIZ ================= -->
+<div class="view" id="v-quiz">
+  <div class="bar">
+    <button class="chk big" id="draw">🎲 Losuj 10 pytań</button>
+    <button class="chk big sec" id="checkAll">Sprawdź wszystkie</button>
+    <span class="score" id="score"></span>
+  </div>
+  <div id="quizBox"><p style="color:var(--mut)">Kliknij „Losuj 10 pytań”. Każde pytanie = 2 pkt (część testowa = 20 pkt).</p></div>
+</div>
+
+<!-- ================= ALL ================= -->
+<div class="view" id="v-all">
+  <div class="bar"><span id="allCount"></span><button class="chk sec" id="revealAll">Pokaż wszystkie odpowiedzi</button></div>
+  <div id="allBox"></div>
+</div>
+</main>
+
+<script>
+const SECS={s1:"1. Proces i zarządzanie procesowe",s2:"2. Strategia konkurencji",s3:"3. Identyfikacja, selekcja, meta-mapa, łańcuch wartości",s4:"4. Opis procesu i KPI",s5:"5. Modelowanie – schemat blokowy, swimlane",s6:"6. Kontrola: Ishikawa, burza mózgów, SPC",s7:"7. Ryzyko i HAZOP",s8:"8. Doskonalenie procesów",s9:"9. BSC i mapa strategii",s10:"10. Benchmarking",s11:"11. Outsourcing"};
+// [poprawna?, tekst, wyjaśnienie]
+const Q=[
+// s1
+{s:"s1",q:"Proces biznesowy to:",o:[
+[1,"zbiór sekwencyjnie powiązanych czynności przekształcających wejścia w wyjścia i wnoszących wartość dodaną","Dokładna definicja z ćwiczeń: czynności + wejście→wyjście + wartość dodana."],
+[0,"zbiór stanowisk pracy podległych jednemu kierownikowi","To opis komórki organizacyjnej (działu) – element podejścia funkcjonalnego, nie procesu."],
+[0,"dokument opisujący strukturę organizacyjną firmy","To regulamin/schemat organizacyjny, a nie proces."],
+[0,"jednorazowe przedsięwzięcie o określonym budżecie i terminie","To definicja projektu – proces jest powtarzalny."],
+[0,"zbiór czynności wykonywanych w jednym dziale niezależnie od klienta","Proces przekracza granice działów i jest zorientowany na wartość dla klienta."]]},
+{s:"s1",q:"Który etap jest PIERWSZYM etapem zarządzania procesowego?",o:[
+[1,"Sformułowanie strategii konkurencji","Najpierw cele i kluczowe czynniki sukcesu – to one determinują działania procesowe."],
+[0,"Identyfikacja, selekcja i opis procesów","To etap drugi (identyfikacja to „drugi krok”)."],
+[0,"Modelowanie procesów","Etap trzeci – modeluje się dopiero wybrane procesy."],
+[0,"Kontrolowanie realizacji procesów","Etap piąty, po wdrożeniu."],
+[0,"Doskonalenie procesów","Ostatni etap cyklu, prowadzący z powrotem do strategii."]]},
+{s:"s1",q:"Prawidłowa kolejność etapów zarządzania procesowego to:",o:[
+[1,"strategia → identyfikacja/selekcja/opis → modelowanie → wdrożenie → kontrola → doskonalenie","Zgodnie z cyklem z CW01."],
+[0,"identyfikacja → strategia → wdrożenie → modelowanie → doskonalenie → kontrola","Strategia musi być pierwsza, a model powstaje przed wdrożeniem."],
+[0,"modelowanie → strategia → kontrola → wdrożenie → identyfikacja → doskonalenie","Nie da się modelować procesów, których jeszcze nie zidentyfikowano."],
+[0,"strategia → modelowanie → identyfikacja → doskonalenie → wdrożenie → kontrola","Identyfikacja poprzedza modelowanie; kontrola poprzedza doskonalenie."]]},
+{s:"s1",q:"Wadą struktury funkcjonalnej jest:",o:[
+[1,"mentalność „silosowa” i tendencje suboptymalizacyjne","Działy optymalizują swoje cele zamiast całego procesu – klasyczna wada."],
+[0,"utrudniona kumulacja wiedzy fachowej","To jest ZALETA struktury funkcjonalnej (specjalizacja ułatwia kumulację wiedzy)."],
+[0,"trudna koordynacja wewnątrz działów","Koordynacja wewnątrz działu jest łatwa – trudna jest między działami."],
+[0,"zbyt duża elastyczność","Struktura funkcjonalna jest mało elastyczna (ukierunkowana do wewnątrz)."],
+[0,"brak przejrzystości","Prostota i przejrzystość to jej zaleta."]]},
+{s:"s1",q:"Reengineering (BPR) wg Hammera i Champy’ego to:",o:[
+[1,"fundamentalne przemyślenie od nowa i radykalne przeprojektowanie procesów prowadzące do przełomowej poprawy","Definicja z wykładu – „rozpoczynanie od nowa”."],
+[0,"drobne, stopniowe usprawnienia prowadzone codziennie przez pracowników","To kaizen – przeciwieństwo BPR."],
+[0,"porównywanie się z najlepszymi firmami w branży","To benchmarking."],
+[0,"przekazanie procesu firmie zewnętrznej","To outsourcing."],
+[0,"statystyczna kontrola procesu za pomocą kart kontrolnych","To SPC."]]},
+{s:"s1",q:"Główną przyczyną niepowodzeń BPR (50–70% porażek) był:",o:[
+[1,"czynnik ludzki – opór wobec rewolucyjnych zmian","Ok. 80% niepowodzeń przypisywano czynnikowi ludzkiemu; przyznał to sam Hammer."],
+[0,"brak systemów informatycznych","Nie wskazywano tego jako głównej przyczyny."],
+[0,"zbyt mała skala zmian","Wręcz przeciwnie – zmiany były radykalne."],
+[0,"zbyt wysokie koszty certyfikacji ISO","Nie ma związku z BPR."]]},
+{s:"s1",q:"Zarządzanie procesami (w odróżnieniu od zarządzania procesowego) to:",o:[
+[1,"węższe ujęcie – analiza, ocena, sterowanie i kontrola konkretnych procesów","Wykład W03: zarządzanie procesami to wąskie ujęcie zarządzania procesowego."],
+[0,"szersze ujęcie obejmujące całą organizację i jej kontrahentów","To opis zarządzania procesowego."],
+[0,"synonim podejścia funkcjonalnego","Oba pojęcia dotyczą podejścia procesowego."],
+[0,"wyłącznie modelowanie procesów w BPMN","Modelowanie to tylko jeden z etapów."]]},
+{s:"s1",q:"Norma, w której podejście procesowe uzyskało status certyfikowanych wymagań systemu zarządzania jakością, to:",o:[
+[1,"ISO 9001:2015","ISO 9001 = wymagania SZJ, podlega certyfikacji."],
+[0,"ISO 9000:2015","To podstawy i terminologia, nie wymagania."],
+[0,"ISO 9004:2018","To wytyczne doskonalenia, nie certyfikowalne wymagania."],
+[0,"ISO 14001","Norma zarządzania środowiskowego."]]},
+// s2
+{s:"s2",q:"Strategia „doskonałości operacyjnej” wg Treacy’ego i Wiersemy polega na:",o:[
+[1,"minimalizacji kosztów i atrakcyjnych cenach dzięki standaryzacji i redukcji złożoności","Dokładnie tak; kluczowe procesy: produkcja, logistyka, zakupy."],
+[0,"tworzeniu znaczących innowacji produktowych","To przywództwo produktowe."],
+[0,"nadzwyczajnej obsłudze i długotrwałym związku z klientem","To bliski związek (intymność) z klientem."],
+[0,"dywersyfikacji na wiele niepowiązanych rynków","Nie jest to żadna ze strategii Treacy’ego i Wiersemy."]]},
+{s:"s2",q:"Firma konkurująca szybkim wprowadzaniem innowacyjnych produktów realizuje strategię:",o:[
+[1,"przywództwa produktowego","Innowacje + szybkie wprowadzanie na rynek = przywództwo produktowe."],
+[0,"doskonałości operacyjnej","Ta strategia konkuruje ceną i kosztami."],
+[0,"bliskiego związku z klientem","Ta konkuruje obsługą i relacją."],
+[0,"outsourcingu kapitałowego","To forma outsourcingu, nie strategia konkurencji."]]},
+{s:"s2",q:"Dla strategii „bliskiego związku z klientem” kluczowe są procesy:",o:[
+[1,"obsługi przed- i posprzedażowej oraz budowania długotrwałych relacji","Strategia skupia się na relacji, nie na pojedynczej transakcji."],
+[0,"standaryzacji produkcji i obniżki kosztów","Typowe dla doskonałości operacyjnej."],
+[0,"badań i rozwoju nowych produktów","Typowe dla przywództwa produktowego."],
+[0,"zarządzania płynnością finansową","To proces zarządczy, nie wyróżnik tej strategii."]]},
+{s:"s2",q:"Ilu typów strategii konkurencji wyróżnili Treacy i Wiersema?",o:[
+[1,"3","Doskonałość operacyjna, przywództwo produktowe, bliski związek z klientem."],
+[0,"2","Za mało – jest ich trzy."],
+[0,"4","Cztery to liczba perspektyw BSC – nie mylić."],
+[0,"5","Pięć to np. 5M – nie dotyczy strategii."]]},
+// s3
+{s:"s3",q:"Meta-mapa procesów to:",o:[
+[1,"syntetyczne, hierarchiczne przedstawienie wszystkich procesów organizacji (krajobraz procesów)","Definicja z CW03."],
+[0,"szczegółowy schemat blokowy jednego procesu","To model procesu (flowchart), nie meta-mapa."],
+[0,"mapa przyczynowo-skutkowych powiązań celów strategicznych w 4 perspektywach","To mapa strategii (BSC) – częsta pułapka."],
+[0,"diagram przyczyn problemu w układzie 5M","To diagram Ishikawy."],
+[0,"schemat struktury organizacyjnej (działy i stanowiska)","Meta-mapa pokazuje procesy, a nie działy i stanowiska."]]},
+{s:"s3",q:"Meta-mapę procesów zwykle przedstawia się w warstwach:",o:[
+[1,"procesy zarządcze, główne (podstawowe) i wspierające","Trzy warstwy z CW03."],
+[0,"finansowa, klientów, procesów, wiedzy i rozwoju","To perspektywy BSC."],
+[0,"wejście, proces, wyjście","To ogólny model procesu."],
+[0,"AS-IS i AS-BE","To stany procesu przed i po usprawnieniu."]]},
+{s:"s3",q:"Które stwierdzenie o klasyfikacji procesów jest prawdziwe?",o:[
+[1,"Nie istnieje uniwersalny zestaw procesów – to co w jednej firmie jest podstawowe, w innej może być wspierające","Klasyfikacja wynika z łańcucha wartości, misji i strategii danej firmy."],
+[0,"HR jest zawsze procesem głównym","Zazwyczaj wspierającym, ale nie „zawsze” cokolwiek."],
+[0,"Logistyka jest zawsze procesem wspierającym","W łańcuchu Portera logistyka jest działaniem podstawowym, a w firmie kurierskiej – kluczowym."],
+[0,"Klasyfikację narzuca norma ISO 9001","Norma nie narzuca listy procesów."]]},
+{s:"s3",q:"Do działań PODSTAWOWYCH w łańcuchu wartości Portera należy:",o:[
+[1,"logistyka na wejściu","Podstawowe: logistyka wejścia, operacje, logistyka wyjścia, marketing i sprzedaż, serwis."],
+[0,"zarządzanie zasobami ludzkimi","Działanie wspierające."],
+[0,"infrastruktura firmy","Działanie wspierające."],
+[0,"zaopatrzenie (zakupy)","W łańcuchu Portera zaopatrzenie to działanie wspierające (nie mylić z logistyką na wejściu)."],
+[0,"badania i rozwój technologii","Działanie wspierające."]]},
+{s:"s3",q:"Łańcuch wartości jako metodę diagnostyczną pierwotnie wprowadziła firma … (pod nazwą business system):",o:[
+[1,"McKinsey","Następnie rozwinął i spopularyzował go Porter jako value chain."],
+[0,"Motorola","Motorola stworzyła Six Sigma."],
+[0,"Xerox","Xerox kojarzony jest z benchmarkingiem."],
+[0,"Toyota","Toyota – lean/kaizen."]]},
+{s:"s3",q:"Mocną stroną procesu w analizie łańcucha wartości jest czynnik wewnętrzny, który:",o:[
+[1,"poprawia pozycję kosztową względem konkurentów lub zwiększa willingness-to-pay nabywców","Dokładnie dwie drogi do przewagi wg CW03."],
+[0,"jest szansą z otoczenia rynkowego","To czynnik zewnętrzny (SWOT – szanse)."],
+[0,"zwiększa koszty, ale poprawia morale","Wzrost kosztów pogarsza pozycję kosztową."],
+[0,"ogranicza gotowość klientów do zapłaty","To definicja słabej strony."]]},
+{s:"s3",q:"Metoda odgórna (top-down) identyfikacji procesów:",o:[
+[1,"zapewnia ścisłe powiązanie procesów ze strategią, ale grozi pominięciem czynności operacyjnych","Cechy metody odgórnej z W04."],
+[0,"zaczyna od czynności pracowników i łączy je w procesy","To metoda oddolna (bottom-up)."],
+[0,"jest bardziej czasochłonna i skupiona na detalach","To cechy metody oddolnej."],
+[0,"nie wymaga udziału kadry menedżerskiej","Wymaga znacznego udziału menedżerów."]]},
+// s4
+{s:"s4",q:"KPI (Key Performance Indicators) to:",o:[
+[1,"mierniki pozwalające ilościowo określić stopień osiągnięcia celów procesu","Definicja z CW04."],
+[0,"lista właścicieli procesów","Właściciel to inny element opisu procesu."],
+[0,"opis wejść i wyjść procesu","To osobny element opisu."],
+[0,"cele strategiczne firmy","KPI mierzą realizację celów, nie są celami."]]},
+{s:"s4",q:"Ile KPI na jeden proces sugeruje literatura (orientacyjnie)?",o:[
+[1,"1–3","Orientacyjna wskazówka; zasadniczo „tyle, ile potrzeba”."],
+[0,"dokładnie 1","Nie ma jednej „magicznej” liczby."],
+[0,"5–10","Za dużo – zaciemnia obraz."],
+[0,"co najmniej 10","Zdecydowanie za dużo."]]},
+{s:"s4",q:"„Liczba spotkań promujących uczelnię w szkołach średnich” dla celu „promować studiowanie” to miernik:",o:[
+[1,"wyprzedzający (leading)","Mierzy działanie, które ma doprowadzić do efektu (liczby kandydatów)."],
+[0,"wynikowy (lagging)","Wynikowy to „liczba kandydatów” – sam efekt."],
+[0,"destymulanta","Destymulanta to miernik, dla którego mniej = lepiej."],
+[0,"jakościowy","Ma postać liczbową, więc ilościowy."]]},
+{s:"s4",q:"Słabością mierników wynikowych (lagging) jest to, że:",o:[
+[1,"odzwierciedlają sukces osiągnięty w przeszłości, a nie obecne działania","Pokazują efekt „po fakcie”."],
+[0,"są subiektywne i trudne do monitorowania","Wynikowe są zwykle obiektywne i łatwe do monitorowania."],
+[0,"opierają się na hipotezach przyczynowo-skutkowych","To słabość mierników wyprzedzających."],
+[0,"nie da się ich znormalizować","Można je normalizować."]]},
+{s:"s4",q:"Wzór unitaryzacji dla DESTYMULANTY to:",o:[
+[1,"(max − x) / (max − min)","Dla destymulanty mniejsza wartość = lepszy wynik, więc odejmujemy od max."],
+[0,"(x − min) / (max − min)","To wzór dla stymulanty."],
+[0,"(x − średnia) / odchylenie standardowe","To standaryzacja."],
+[0,"x / wartość maksymalna","To przekształcenie ilorazowe."]]},
+{s:"s4",q:"Celem normalizacji mierników NIE jest:",o:[
+[1,"zwiększenie liczby mierników w procesie","Normalizacja przekształca wartości, nie dodaje mierników."],
+[0,"ułatwienie interpretacji (zrozumiałości)","To jest cel normalizacji."],
+[0,"ułatwienie porównań w czasie i między miernikami","To jest cel normalizacji."],
+[0,"umożliwienie stosowania mierników złożonych","To jest cel normalizacji."]]},
+{s:"s4",q:"Kryterium selekcji mierników, które można poprawić normalizacją, to:",o:[
+[1,"zrozumiałość","CW04: zrozumiałość można poprawić, stosując normalizację."],
+[0,"dostępność danych","Normalizacja nie sprawi, że dane łatwiej zdobyć."],
+[0,"dopasowanie do celu procesu","Zależy od wyboru miernika, nie od przekształcenia."],
+[0,"obiektywizm","Subiektywnej oceny nie uczyni obiektywną przekształcenie matematyczne."]]},
+{s:"s4",q:"Elementem opisu procesu NIE jest:",o:[
+[1,"schemat struktury organizacyjnej firmy","Opis procesu: nazwa, cel, właściciel, wejścia/wyjścia, etapy, KPI."],
+[0,"właściciel procesu","Jest elementem opisu."],
+[0,"wejścia i wyjścia","Są elementem opisu."],
+[0,"mierniki efektywności (KPI)","Są elementem opisu."]]},
+// s5
+{s:"s5",q:"W schemacie blokowym romb oznacza:",o:[
+[1,"decyzję (warunek logiczny TAK/NIE)","Romb = decyzja z min. 2 wyjściami."],
+[0,"czynność/operację","To prostokąt."],
+[0,"początek lub koniec procesu","To owal."],
+[0,"dane wejściowe/wyjściowe","To równoległobok."]]},
+{s:"s5",q:"Równoległobok w schemacie blokowym oznacza:",o:[
+[1,"dane – wejście/wyjście (odczyt, wprowadzanie, wyświetlanie)","Standardowe znaczenie."],
+[0,"decyzję","To romb."],
+[0,"start/stop","To owal."],
+[0,"podproces","Nie jest to podstawowe znaczenie w prostym schemacie."]]},
+{s:"s5",q:"Która zasada konstrukcji schematu blokowego jest PRAWDZIWA?",o:[
+[1,"Jeden punkt startu, ale może być kilka zakończeń","Np. zakończ – sukces / odrzucono / błąd."],
+[0,"Jeden start i dokładnie jeden koniec","Dopuszcza się kilka zakończeń."],
+[0,"Kilka startów, jeden koniec","Start ma być jeden."],
+[0,"Decyzja może mieć jedno wyjście, jeśli jest oczywista","Decyzja musi mieć co najmniej dwie ścieżki."]]},
+{s:"s5",q:"Swimlane (tor odpowiedzialności) reprezentuje:",o:[
+[1,"osobę, dział lub system wykonujący dane kroki procesu","W torze są czynności tej samej jednostki."],
+[0,"jeden etap czasowy procesu","Tory dzielą wg wykonawcy, nie wg czasu."],
+[0,"jedną decyzję w procesie","Decyzja to romb."],
+[0,"jeden produkt firmy","Nie ma to związku."]]},
+{s:"s5",q:"Główna korzyść ze stosowania swimlanes to:",o:[
+[1,"łatwe wykrywanie przekazań zadań między jednostkami i miejsc potencjalnych opóźnień","CW05: swimlanes pomagają wykrywać przekazania i opóźnienia."],
+[0,"możliwość pominięcia symboli decyzji","Decyzje dalej muszą być rombami."],
+[0,"automatyczne obliczanie KPI","Diagram tego nie robi."],
+[0,"zastąpienie analizy HAZOP","To zupełnie inne narzędzie."]]},
+{s:"s5",q:"Najpopularniejszym standardem graficznym modelowania procesów używanym w biznesie i IT jest:",o:[
+[1,"BPMN 2.0","Business Process Model and Notation."],
+[0,"EPC","Stosowany głównie w ARIS/SAP."],
+[0,"UML Activity Diagram","Głównie do analiz systemowych w projektach IT."],
+[0,"diagram Ishikawy","To narzędzie analizy przyczyn, nie notacja modelowania."]]},
+{s:"s5",q:"Notacja EPC (Event-driven Process Chain) jest kojarzona przede wszystkim z:",o:[
+[1,"systemem ARIS i modelami w systemach ERP (SAP)","EPC – łańcuch zdarzeń i funkcji, wiodąca notacja w ARIS."],
+[0,"kartami kontrolnymi Shewharta","To SPC."],
+[0,"zrównoważoną kartą wyników","To BSC."],
+[0,"benchmarkingiem funkcjonalnym","Brak związku."]]},
+{s:"s5",q:"Po raz pierwszy schematy blokowe do analizy procesów pracy zastosował (1921):",o:[
+[1,"Frank Gilbreth","Inżynier przemysłowy; w 1947 notację sformalizowało ASME."],
+[0,"Michael Hammer","Twórca BPR (lata 90.)."],
+[0,"Kaoru Ishikawa","Autor diagramu rybiej ości."],
+[0,"Walter Shewhart","Twórca kart kontrolnych."]]},
+{s:"s5",q:"Model AS-IS to:",o:[
+[1,"model obecnego (istniejącego) przebiegu procesu","AS-IS = jak jest; AS-BE/TO-BE = jak ma być."],
+[0,"model docelowy po usprawnieniu","To AS-BE / TO-BE."],
+[0,"model idealny bez ograniczeń","To system idealny z podejścia prognostycznego."],
+[0,"model wyłącznie decyzji w procesie","Nie."]]},
+{s:"s5",q:"Model procesu, w którym zdefiniowane są wszystkie czynności, typy zadań i zdarzeń (precyzyjny), to model:",o:[
+[1,"wykonywalny","Najbardziej szczegółowy poziom (W05)."],
+[0,"poglądowy","Pokazuje jedynie ogólny przebieg."],
+[0,"analityczny","Pośredni – określa typy działań, rozwija podprocesy, ale nie wszystko."],
+[0,"meta-model","To model notacji, nie poziom szczegółowości."]]},
+// s6
+{s:"s6",q:"Diagram Ishikawy służy do:",o:[
+[1,"identyfikacji i analizy przyczyn problemu","Diagram przyczynowo-skutkowy."],
+[0,"oceny prawdopodobieństwa i skutków ryzyk","To macierz ryzyka / HAZOP."],
+[0,"porównania procesu z najlepszymi praktykami","To benchmarking."],
+[0,"modelowania przebiegu procesu","To schemat blokowy / BPMN."],
+[0,"wizualizacji celów strategicznych","To mapa strategii."]]},
+{s:"s6",q:"W cyklu kontroli diagram Ishikawy stosuje się na etapie:",o:[
+[1,"ewaluacji i działań korygujących","Gdy wykryto odchylenie i szukamy przyczyn źródłowych."],
+[0,"ustalania standardów","Wtedy nie ma jeszcze problemu do analizy."],
+[0,"formułowania strategii konkurencji","Nie jest to narzędzie strategiczne."],
+[0,"wyłącznie przy wdrażaniu nowego procesu","Nie – przy wykrytym odchyleniu."]]},
+{s:"s6",q:"Zasada 5M+E obejmuje:",o:[
+[1,"Man, Machine, Material, Method, Management + Environment","5M + otoczenie."],
+[0,"Man, Machine, Material, Method, Money + Environment","Money pojawia się dopiero w 8M, a w 5M jest Management."],
+[0,"Man, Machine, Material, Measurement, Milieu + Environment","Measurement i Milieu to rozszerzenie 7M."],
+[0,"Eliminate, Simplify, Integrate, Automate + Environment","To ESIA – metoda doskonalenia."]]},
+{s:"s6",q:"Zasada 8M, w odróżnieniu od 7M, dodaje kategorię:",o:[
+[1,"Money (pieniądze)","8M = 7M + Money."],
+[0,"Measurement (pomiar)","Ta jest już w 7M."],
+[0,"Milieu (środowisko)","Ta jest już w 7M."],
+[0,"Environment","To dodatek do 5M (5M+E)."]]},
+{s:"s6",q:"Kategoria uznawana za najbardziej złożoną w diagramie Ishikawy to:",o:[
+[1,"Man (człowiek)","Obejmuje wiedzę, kompetencje, doświadczenie, motywację, przyzwyczajenia."],
+[0,"Machine (maszyna)","Kategoria techniczna."],
+[0,"Material (materiał)","Surowce i półfabrykaty."],
+[0,"Method (metoda)","Procedury, instrukcje."]]},
+{s:"s6",q:"Do kategorii Method (metoda) w diagramie Ishikawy należą przyczyny związane z:",o:[
+[1,"procedurami, instrukcjami, normami i regulacjami","Definicja z CW06."],
+[0,"motywacją i kompetencjami pracowników","To Man."],
+[0,"organizacją pracy, strukturą i kulturą organizacyjną","To Management."],
+[0,"jakością surowców","To Material."]]},
+{s:"s6",q:"W diagramie rybiej ości „głowa ryby” przedstawia:",o:[
+[1,"problem (skutek)","Ości to przyczyny, głowa – skutek („co jest?”)."],
+[0,"główną przyczynę problemu","Przyczyny są na ościach."],
+[0,"proponowane rozwiązanie","Rozwiązań nie umieszcza się na diagramie."],
+[0,"właściciela procesu","Nie."]]},
+{s:"s6",q:"Autorem metody „burzy mózgów” jest:",o:[
+[1,"Alex Osborn","Metoda heurystyczna, zwana też metodą odroczonego wartościowania."],
+[0,"Kaoru Ishikawa","Autor diagramu rybiej ości."],
+[0,"Masaaki Imai","Promotor kaizen."],
+[0,"Robert Kaplan","Współtwórca BSC."]]},
+{s:"s6",q:"Zasadą burzy mózgów NIE jest:",o:[
+[1,"bieżąca krytyka i ocena zgłaszanych pomysłów","Ocenę odracza się – nie komentuj, nie wydawaj osądów."],
+[0,"rejestrowanie każdego pomysłu","Jest zasadą."],
+[0,"możliwość rozwijania pomysłów innych uczestników","Jest zasadą."],
+[0,"zwięzłe i jasne formułowanie pomysłów","Jest zasadą."]]},
+{s:"s6",q:"W klasycznym SPC granice kontrolne karty Shewharta wyznacza się na poziomie:",o:[
+[1,"±3σ od linii centralnej (ok. 99,73% obserwacji)","Reguła 3 sigm."],
+[0,"±1σ","Za wąsko – byłoby mnóstwo fałszywych alarmów."],
+[0,"±6σ","To poziom jakości Six Sigma, nie granice karty."],
+[0,"średnia ± 10%","Nie jest to reguła statystyczna SPC."]]},
+{s:"s6",q:"Zmienność systematyczna (specjalna) procesu to:",o:[
+[1,"zmienność o wyjaśnialnej przyczynie, sygnalizująca rozregulowanie procesu","Np. zmęczenie pracowników; trzeba ją wykryć i usunąć."],
+[0,"naturalna, losowa zmienność nieodłączna od procesu","To zmienność losowa."],
+[0,"zmienność pożądana, bo zwiększa elastyczność","Jest niepożądana – obniża jakość."],
+[0,"zmienność kosztów stałych","Nie dotyczy SPC."]]},
+{s:"s6",q:"Koncepcję Six Sigma opracowała firma:",o:[
+[1,"Motorola","1985–87, Bob Galvin i Bill Smith; potem m.in. GE."],
+[0,"Toyota","Toyota – TPS/lean."],
+[0,"McKinsey","Łańcuch wartości (business system)."],
+[0,"Kodak","Kodak – przykład outsourcingu IT do IBM."]]},
+// s7
+{s:"s7",q:"Ryzyko obejmuje:",o:[
+[1,"prawdopodobieństwo wystąpienia zdarzenia i jego skutki","Obie składowe – stąd macierz P × S."],
+[0,"wyłącznie prawdopodobieństwo zdarzenia","Brakuje skutków."],
+[0,"wyłącznie straty finansowe","Skutki mogą być różne (wizerunkowe, operacyjne)."],
+[0,"wyłącznie zdarzenia, które już wystąpiły","Ryzyko dotyczy niepewnej przyszłości."]]},
+{s:"s7",q:"HAZOP to:",o:[
+[1,"Hazard and Operability Study – metoda identyfikacji zagrożeń i problemów operacyjnych","Pochodzi z inżynierii procesów (chemia, energetyka)."],
+[0,"metoda porównywania się z najlepszymi","Benchmarking."],
+[0,"karta kontrolna do monitorowania zmienności","SPC."],
+[0,"metoda doskonalenia ESIA","ESIA to eliminacja, upraszczanie, integracja, automatyzacja."]]},
+{s:"s7",q:"Analiza HAZOP wywodzi się z branży:",o:[
+[1,"chemicznej i energetycznej (inżynieria procesów)","Później przeniesiona do zarządzania ryzykiem w biznesie."],
+[0,"bankowej","Nie."],
+[0,"motoryzacyjnej (Toyota)","Stamtąd pochodzi lean/kaizen."],
+[0,"IT","Nie."]]},
+{s:"s7",q:"W matrycy HAZOP kolumna „Wymagane działania” odpowiada na pytanie:",o:[
+[1,"co zrobić, aby problemy nie wystąpiły","Działania zapobiegawcze."],
+[0,"co trzeba zrobić, gdy problem wystąpi","To kolumna „środki bezpieczeństwa”."],
+[0,"dlaczego problemy mogą wystąpić","To kolumna „przyczyna”."],
+[0,"co spowodują problemy","To kolumna „skutki”."]]},
+{s:"s7",q:"Kolejność etapów zarządzania ryzykiem to:",o:[
+[1,"rozpoznanie → ocena → sterowanie → kontrola podjętych działań","Z CW07."],
+[0,"ocena → rozpoznanie → kontrola → sterowanie","Nie da się ocenić nierozpoznanego ryzyka."],
+[0,"sterowanie → ocena → rozpoznanie → kontrola","Zła kolejność."],
+[0,"kontrola → sterowanie → ocena → rozpoznanie","Odwrócona kolejność."]]},
+{s:"s7",q:"Zasadą TQM NIE jest:",o:[
+[1,"koncentracja wyłącznie na kliencie zewnętrznym","TQM wyróżnia klienta zewnętrznego I wewnętrznego."],
+[0,"nieustanne usprawnienia","Jest zasadą TQM."],
+[0,"zapobieganie problemom","Jest zasadą TQM."],
+[0,"przywództwo i praca zespołowa","Jest zasadą TQM."]]},
+// s8
+{s:"s8",q:"Model ESIA to kolejno:",o:[
+[1,"Eliminate, Simplify, Integrate, Automate","Eliminuj, upraszczaj, integruj, automatyzuj."],
+[0,"Evaluate, Standardize, Improve, Act","Brzmi podobnie, ale to nie ESIA."],
+[0,"Eliminate, Standardize, Inspect, Audit","Nie."],
+[0,"Explore, Simplify, Innovate, Automate","Nie."]]},
+{s:"s8",q:"Pierwsze pytanie modelu ESIA brzmi:",o:[
+[1,"Czy można to wyeliminować?","Najpierw usuwamy zbędne – nie automatyzuje się marnotrawstwa."],
+[0,"Czy warto to zautomatyzować?","To ostatni krok."],
+[0,"Czy można to zintegrować?","Trzeci krok."],
+[0,"Czy można to uprościć?","Drugi krok."]]},
+{s:"s8",q:"W modelu ESIA automatyzacji należy poddawać przede wszystkim działania:",o:[
+[1,"niebezpieczne, trudne, brudne i nudne oraz przetwarzanie danych","Lista z CW08."],
+[0,"zbędne, np. czas oczekiwania i dublowanie czynności","Te należy wyeliminować, nie automatyzować."],
+[0,"wymagające twórczego myślenia","Nie są typowym celem automatyzacji."],
+[0,"wszystkie bez wyjątku","Najpierw eliminacja, uproszczenie i integracja."]]},
+{s:"s8",q:"Podejście diagnostyczne do doskonalenia procesów:",o:[
+[1,"opiera się na ocenie stanu istniejącego i wykryciu dysfunkcji","Usprawnienie przez analizę AS-IS."],
+[0,"projektuje system od zera w oderwaniu od istniejących rozwiązań","To podejście prognostyczne (greenfield)."],
+[0,"zaczyna od zaprojektowania systemu idealnego","To podejście prognostyczne."],
+[0,"opiera się na „ostrym indywidualizmie” projektanta","Diagnostyczne – kolektywizm; indywidualizm to prognostyczne."]]},
+{s:"s8",q:"W podejściu prognostycznym, po zaprojektowaniu systemu idealnego, następnym krokiem jest:",o:[
+[1,"zebranie informacji o ograniczeniach uniemożliwiających wdrożenie systemu idealnego","Kolejno: cel → ideał → ograniczenia → warianty kompromisowe → wybór → wdrożenie → kontrola."],
+[0,"natychmiastowe wdrożenie systemu idealnego","Ideał jest zwykle nierealny – trzeba uwzględnić ograniczenia."],
+[0,"analiza dysfunkcji obecnego systemu","To podejście diagnostyczne."],
+[0,"wybór wariantu optymalnego","Najpierw trzeba poznać ograniczenia i przygotować warianty."]]},
+{s:"s8",q:"Zgodnie z trójkątem Nadlera system zaprojektowany metodą prognostyczną w porównaniu z udoskonalonym metodą diagnostyczną jest:",o:[
+[1,"bliższy systemowi idealnemu (lepszy)","W trójkącie C1 (prognostyczny) jest wyżej niż D1 (diagnostyczny)."],
+[0,"dalszy od ideału","Odwrotnie."],
+[0,"identyczny","Nie – metody prowadzą do różnych rezultatów."],
+[0,"zawsze tańszy we wdrożeniu","Trójkąt nie mówi, że jest tańszy we wdrożeniu."]]},
+{s:"s8",q:"Kaizen to:",o:[
+[1,"filozofia drobnych, stopniowych i częstych usprawnień","Masaaki Imai; ciągłe doskonalenie."],
+[0,"radykalne jednorazowe przeprojektowanie procesów","To BPR."],
+[0,"zlecanie procesów na zewnątrz","Outsourcing."],
+[0,"4 perspektywy oceny efektywności","BSC."]]},
+{s:"s8",q:"Kolejność kroków 5S to:",o:[
+[1,"selekcja, systematyka, sprzątanie, standaryzacja, samodyscyplina","Seiri, Seiton, Seiso, Seiketsu, Shitsuke."],
+[0,"sprzątanie, selekcja, standaryzacja, systematyka, samodyscyplina","Zła kolejność."],
+[0,"standaryzacja, selekcja, systematyka, samodyscyplina, sprzątanie","Standaryzacja jest czwarta – wymaga trzech pierwszych."],
+[0,"samodyscyplina, sprzątanie, selekcja, systematyka, standaryzacja","Samodyscyplina jest ostatnia."]]},
+{s:"s8",q:"„Gemba” w filozofii kaizen oznacza:",o:[
+[1,"miejsce, w którym zachodzą najważniejsze procesy i tworzy się wartość","W usługach – punkt kontaktu usługodawcy z klientem."],
+[0,"marnotrawstwo","To muda."],
+[0,"standard pracy","Nie."],
+[0,"radykalną zmianę","Nie."]]},
+{s:"s8",q:"Paradoks Keena mówi, że:",o:[
+[1,"doskonalenie procesów samo w sobie nie gwarantuje poprawy wyników finansowych","Musi być powiązane ze strategią – „doing well right things”."],
+[0,"im więcej KPI, tym gorsze wyniki","Nie."],
+[0,"outsourcing zawsze podnosi koszty","Nie."],
+[0,"BPR zawsze się udaje w firmach w kryzysie","Nie."]]},
+// s9
+{s:"s9",q:"Twórcami Zrównoważonej Karty Wyników (BSC) są:",o:[
+[1,"Kaplan i Norton","Artykuł w HBR (1992)."],
+[0,"Hammer i Champy","Twórcy reengineeringu."],
+[0,"Treacy i Wiersema","Strategie konkurencji."],
+[0,"Galvin i Smith","Six Sigma w Motoroli."]]},
+{s:"s9",q:"Pytanie „W jakich procesach musimy osiągnąć perfekcję, aby zaspokoić oczekiwania klientów i zrealizować cele finansowe?” dotyczy perspektywy:",o:[
+[1,"procesów wewnętrznych","To kluczowe pytanie także do zadania otwartego z mapą."],
+[0,"klientów","Ta pyta, jak usatysfakcjonować klientów."],
+[0,"finansowej","Ta pyta o rezultaty dla właścicieli."],
+[0,"wiedzy i rozwoju","Ta pyta, jak rozwijać kapitał ludzki i systemy, by osiągnąć perfekcję w procesach."]]},
+{s:"s9",q:"Mapa strategii to:",o:[
+[1,"wizualizacja związków przyczynowo-skutkowych między celami strategicznymi w perspektywach BSC","Definicja z CW09."],
+[0,"hierarchiczna lista wszystkich procesów firmy","To meta-mapa procesów."],
+[0,"schemat torów odpowiedzialności","To swimlane."],
+[0,"macierz prawdopodobieństwa i skutków","To macierz ryzyka."]]},
+{s:"s9",q:"Na mapie strategii dla firmy komercyjnej na samej górze znajduje się perspektywa:",o:[
+[1,"finansowa","Teoria Z: …i dzięki temu nasz biznes odniesie sukces."],
+[0,"klientów","W firmie – druga od góry; na górze jest w non-profit."],
+[0,"procesów","Trzecia od góry."],
+[0,"wiedzy i rozwoju","Na samym dole – fundament."]]},
+{s:"s9",q:"W organizacji non-profit na szczycie mapy strategii umieszcza się perspektywę:",o:[
+[1,"klientów (beneficjentów i fundatorów)","Finanse trafiają na dół jako zasób."],
+[0,"finansową","Tak jest w firmach komercyjnych."],
+[0,"procesów","Nie."],
+[0,"wiedzy i rozwoju","Nie."]]},
+{s:"s9",q:"Perspektywa wiedzy i rozwoju obejmuje rozwój:",o:[
+[1,"kapitału ludzkiego, technologii informacyjnej i kapitału organizacyjnego","Zasoby niematerialne – baza dla pozostałych perspektyw."],
+[0,"udziału w rynku i lojalności klientów","Perspektywa klientów."],
+[0,"rentowności i przychodów","Perspektywa finansowa."],
+[0,"łańcucha dostaw","Perspektywa procesów."]]},
+{s:"s9",q:"„Propozycja wartości” zawarta w ofercie firmy to ważny element perspektywy:",o:[
+[1,"klientów","CW09: niezwykle ważny element perspektywy klientów."],
+[0,"finansowej","Nie."],
+[0,"wiedzy i rozwoju","Nie."],
+[0,"żadnej – nie występuje w BSC","Występuje."]]},
+{s:"s9",q:"Bariera wdrażania strategii, wg której tylko ok. 5% pracowników rozumie strategię firmy, to bariera:",o:[
+[1,"zrozumienia","Pozostałe: motywacji (25%), zasobów (60%), uwagi (85%)."],
+[0,"motywacji","Dotyczy powiązania wynagrodzeń menedżerów ze strategią."],
+[0,"zasobów","Dotyczy łączenia budżetu ze strategią."],
+[0,"uwagi","Dotyczy czasu zarządu poświęcanego strategii."]]},
+// s10
+{s:"s10",q:"Benchmarking funkcjonalny polega na porównaniu z:",o:[
+[1,"firmami wzorcowymi spoza branży w zakresie danej funkcji (np. dystrybucji)","Nie są konkurentami – stąd względnie łatwy dostęp do danych."],
+[0,"innymi jednostkami własnej firmy","To benchmarking wewnętrzny."],
+[0,"najlepszymi konkurentami z branży","To benchmarking konkurencyjny."],
+[0,"wynikami z poprzedniego roku","To analiza trendu, nie benchmarking funkcjonalny."]]},
+{s:"s10",q:"Wadą benchmarkingu wewnętrznego jest:",o:[
+[1,"ograniczone pole innowacji","Porównujemy się „sami ze sobą”."],
+[0,"trudny dostęp do danych","Wręcz przeciwnie – dostęp jest łatwy."],
+[0,"trudne wdrażanie rozwiązań","Wdrożenie jest łatwe (ta sama organizacja)."],
+[0,"nieprzystawalność rozwiązań","To wada benchmarkingu funkcjonalnego."]]},
+{s:"s10",q:"Wadą benchmarkingu konkurencyjnego jest:",o:[
+[1,"trudny dostęp do danych","Konkurenci niechętnie dzielą się informacjami."],
+[0,"brak porównywalności","Porównywalność to jego zaleta."],
+[0,"ograniczone pole innowacji wynikające z porównań wewnątrz firmy","To wada benchmarkingu wewnętrznego."],
+[0,"zbyt łatwe wdrażanie","To nie jest wada."]]},
+{s:"s10",q:"Zasada etyki benchmarkingu, zgodnie z którą trzeba być gotowym udostępnić informacje na tym samym poziomie, o który się prosi, to zasada:",o:[
+[1,"wymiany","Pozostałe: legalności, poufności, wykorzystania."],
+[0,"poufności","Dotyczy nieprzekazywania danych poza partnerów."],
+[0,"legalności","Dotyczy unikania przekupstwa i fałszerstwa."],
+[0,"wykorzystania","Dane tylko do doskonalenia procesów."]]},
+{s:"s10",q:"Ostatnim etapem benchmarkingu jest:",o:[
+[1,"opracowanie i wdrożenie działań usprawniających","Benchmarking ma prowadzić do mierzalnej zmiany."],
+[0,"wybór benchmarków","To etap 3."],
+[0,"porównanie danych","To etap 5."],
+[0,"opracowanie kwestionariusza","To etap 2."]]},
+// s11
+{s:"s11",q:"W ujęciu ekonomicznym outsourcing oznacza:",o:[
+[1,"zastąpienie kosztów stałych kosztami zmiennymi","Płacimy za usługę zamiast utrzymywać własne zasoby."],
+[0,"zastąpienie kosztów zmiennych kosztami stałymi","Odwrotnie."],
+[0,"wzrost zatrudnienia we własnej firmie","Zwykle odwrotnie."],
+[0,"zakup udziałów w konkurencyjnej firmie","To nie outsourcing."]]},
+{s:"s11",q:"Zgodnie z teorią kosztów transakcyjnych outsourcing opłaca się, gdy:",o:[
+[1,"koszt usługi + koszty transakcyjne < koszt wykonania wewnętrznego","Kout = Kusługi + Ktrans < Kwewn."],
+[0,"koszt usługi < koszt wewnętrzny (bez względu na koszty transakcyjne)","Pomija koszty transakcyjne (umowy, kontrola)."],
+[0,"koszty transakcyjne > koszt wewnętrzny","Wtedy się nie opłaca."],
+[0,"zawsze, gdy proces nie należy do core business","Decyduje rachunek kosztów, nie tylko klasyfikacja."]]},
+{s:"s11",q:"Outsourcing kapitałowy polega na:",o:[
+[1,"wydzieleniu części działalności do spółki-córki zależnej kapitałowo od firmy macierzystej","Firma zachowuje kontrolę kapitałową."],
+[0,"zleceniu procesu niezależnej firmie na podstawie umowy","To outsourcing kontraktowy."],
+[0,"zakupie akcji dostawcy na giełdzie","Nie."],
+[0,"likwidacji działu bez zastępstwa","Nie."]]},
+{s:"s11",q:"Cechą outsourcingu kontraktowego (w porównaniu z kapitałowym) jest:",o:[
+[1,"większa elastyczność i niższe koszty początkowe, ale ograniczona kontrola","Kontrola tylko przez umowę i KPI; łatwa zmiana dostawcy."],
+[0,"wysoka kontrola i długi horyzont czasowy","To cechy kapitałowego."],
+[0,"konieczność dużej inwestycji kapitałowej","To kapitałowy."],
+[0,"powstanie spółki zależnej","To kapitałowy."]]},
+{s:"s11",q:"Outsourcing może być niekorzystny, gdy:",o:[
+[1,"dostawca staje się monopolistą i podnosi ceny","Jedna z sytuacji z CW11 (też: wyciek informacji, uzależnienie, trudna kontrola jakości)."],
+[0,"firma chce skupić się na core business","To motyw ZA outsourcingiem."],
+[0,"dostawca ma wyższe kompetencje","To motyw za."],
+[0,"proces jest powtarzalny i łatwo mierzalny","To sprzyja outsourcingowi."]]},
+{s:"s11",q:"Rentowność sprzedaży (ROS) oblicza się jako:",o:[
+[1,"Zysk / Przychody × 100%","Jaka część przychodów zostaje jako zysk."],
+[0,"Zysk / Aktywa × 100%","To ROA."],
+[0,"Przychody / Aktywa","To produktywność aktywów."],
+[0,"Przychody − Koszty całkowite","To zysk."]]},
+{s:"s11",q:"Procesy, które ze względu na duży wpływ na funkcjonowanie organizacji (np. zarządcze) rzadko podlegają outsourcingowi, to:",o:[
+[1,"procesy o wysokim koszcie, wysokiej produktywności i znaczącym wpływie na organizację","Typ I – jedynym argumentem za outsourcingiem jest wysoki koszt."],
+[0,"procesy o niskim koszcie i niewielkim wpływie","Te są łatwiej outsourcowalne."],
+[0,"procesy wspierające typu sprzątanie i ochrona","Klasyczne przykłady outsourcingu."],
+[0,"procesy IT","Często outsourcowane (Kodak→IBM)."]]}
+];
+
+// ---------- rendering ----------
+let uid=0;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L="ABCDEFGH";
+function qEl(q,num){
+  const id="q"+(uid++);
+  const d=document.createElement("div");d.className="q";
+  const opts=shuffle(q.o);
+  d.innerHTML=`<div class="qn">${num?("Pytanie "+num+" · "):""}${SECS[q.s]}</div><div class="qt">${q.q}</div>`+
+    opts.map((o,i)=>`<label class="opt" data-ok="${o[0]}"><input type="radio" name="${id}"> <b>${L[i]})</b> ${o[1]}<span class="tag"></span><div class="why">${o[0]?"✔ Poprawna: ":"✘ Niepoprawna: "}${o[2]}</div></label>`).join("")+
+    `<button class="chk">Sprawdź</button><span class="verdict"></span>`;
+  d.querySelector("button").onclick=()=>check(d);
+  return d;
+}
+function check(d){
+  let sel=null,res=0;
+  d.querySelectorAll(".opt").forEach(l=>{
+    const ok=l.dataset.ok==="1",ch=l.querySelector("input").checked;
+    l.classList.remove("ok","bad");
+    l.classList.add(ok?"ok":"bad");
+    const t=l.querySelector(".tag");t.className="tag";t.textContent="";
+    if(ch){sel=ok;t.textContent=ok?"← twoja odpowiedź ✔":"← twoja odpowiedź ✘";t.classList.add(ok?"g":"r")}
+  });
+  const v=d.querySelector(".verdict");
+  if(sel===null){v.textContent="Nic nie zaznaczono – poprawna odpowiedź na zielono.";v.style.color="#5d6675"}
+  else if(sel){v.textContent="Dobrze! +2 pkt";v.style.color="var(--ok)";res=1}
+  else{v.textContent="Źle.";v.style.color="var(--bad)"}
+  return res;
+}
+// sections in material
+Object.keys(SECS).forEach(s=>{
+  const sec=document.getElementById(s);
+  const h=document.createElement("div");h.className="qs-title";h.textContent="Pytania zamknięte do sekcji";sec.appendChild(h);
+  Q.filter(q=>q.s===s).forEach(q=>sec.appendChild(qEl(q)));
+});
+// toc
+const toc=document.getElementById("toc");
+document.querySelectorAll("section.sec").forEach(s=>{const a=document.createElement("a");a.href="#"+s.id;a.textContent=s.querySelector("h2").textContent.replace("✍️ ","✍ ");toc.appendChild(a)});
+// all
+const allBox=document.getElementById("allBox");
+document.getElementById("allCount").textContent="Łącznie pytań: "+Q.length;
+Object.keys(SECS).forEach(s=>{const h=document.createElement("h2");h.textContent=SECS[s];allBox.appendChild(h);Q.filter(q=>q.s===s).forEach(q=>allBox.appendChild(qEl(q)))});
+document.getElementById("revealAll").onclick=()=>allBox.querySelectorAll(".q").forEach(check);
+// quiz
+const qb=document.getElementById("quizBox"),sc=document.getElementById("score");
+document.getElementById("draw").onclick=()=>{qb.innerHTML="";sc.textContent="";shuffle(Q).slice(0,10).forEach((q,i)=>qb.appendChild(qEl(q,i+1)))};
+document.getElementById("checkAll").onclick=()=>{const qs=qb.querySelectorAll(".q");if(!qs.length)return;let p=0;qs.forEach(d=>p+=check(d));sc.textContent=`Wynik: ${p}/10 poprawnych = ${p*2}/20 pkt`};
+// tabs
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+b.dataset.v));window.scrollTo(0,0)});
+
+// ---------- SVG helpers ----------
+const NS="http://www.w3.org/2000/svg";
+function S(svg,tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e}
+function defs(svg){svg.innerHTML=`<defs><marker id="ar${svg.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>`}
+function txt(svg,x,y,t,o={}){const lines=t.split("\n");lines.forEach((ln,i)=>S(svg,"text",Object.assign({x,y:y+(i-(lines.length-1)/2)*13+4,"text-anchor":"middle","font-size":12},o),ln))}
+function rect(svg,x,y,t,fill="#eef2fa",w=100,h=50){S(svg,"rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:4,fill,stroke:"#555"});txt(svg,x,y,t)}
+function oval(svg,x,y,t,w=70){S(svg,"ellipse",{cx:x,cy:y,rx:w/2,ry:20,fill:"#e7f6ed",stroke:"#555"});txt(svg,x,y,t)}
+function dia(svg,x,y,t){S(svg,"polygon",{points:`${x},${y-40} ${x+40},${y} ${x},${y+40} ${x-40},${y}`,fill:"#fff6d6",stroke:"#555"});txt(svg,x,y,t,{"font-size":11})}
+function line(svg,pts,lab,lx,ly){S(svg,"polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#333","stroke-width":1.4,"marker-end":`url(#ar${svg.id})`});if(lab)S(svg,"text",{x:lx,y:ly,"font-size":11,"font-weight":700,fill:lab==="TAK"?"#1d8a4a":"#c0392b"},lab)}
+function lanes(svg,names,h,w){names.forEach((n,i)=>{S(svg,"rect",{x:0,y:i*h,width:w,height:h,fill:i%2?"#fafbfc":"#fff",stroke:"#999"});S(svg,"rect",{x:0,y:i*h,width:90,height:h,fill:"#e3e8f0",stroke:"#999"});txt(svg,45,i*h+h/2,n,{"font-weight":700})})}
+
+// fishbone
+(function(){const s=document.getElementById("fish");defs(s);
+S(s,"line",{x1:30,y1:210,x2:715,y2:210,stroke:"#333","stroke-width":3,"marker-end":"url(#arfish)"});
+S(s,"rect",{x:720,y:170,width:170,height:80,rx:8,fill:"#fbeaea",stroke:"#c0392b"});txt(s,805,210,"PROBLEM:\nNiska jakość\nburgerów",{"font-weight":700});
+const cats=[["CZŁOWIEK",["brak szkoleń","pośpiech, zmęczenie"]],["MASZYNA",["rozregulowany grill","rzadka konserwacja"]],["MATERIAŁ",["mięso niskiej jakości","nieświeże bułki"]],
+["METODA",["brak receptury/standardu","zła kolejność przygotowania"]],["ZARZĄDZANIE",["za mało osób w szczycie","brak kontroli jakości"]],["OTOCZENIE",["upał w kuchni","zmiana dostawcy mięsa"]]];
+cats.forEach((c,i)=>{const top=i<3,k=i%3,x0=190+k*210,y0=top?45:375,x1=x0+90,y1=210;
+S(s,"line",{x1:x0,y1:y0,x2:x1,y2:y1,stroke:"#2f5fd0","stroke-width":2});
+S(s,"rect",{x:x0-55,y:top?y0-30:y0+2,width:110,height:24,rx:4,fill:"#2f5fd0"});S(s,"text",{x:x0,y:(top?y0-30:y0+2)+16,"text-anchor":"middle","font-size":12,fill:"#fff","font-weight":700},c[0]);
+c[1].forEach((sub,j)=>{const t=0.3+j*0.38,px=x0+t*(x1-x0),py=y0+t*(y1-y0);S(s,"line",{x1:px-80,y1:py,x2:px,y2:py,stroke:"#777"});S(s,"text",{x:px-82,y:py+4,"text-anchor":"end","font-size":11},sub)});});
+S(s,"text",{x:20,y:410,"font-size":11,fill:"#5d6675"},"Zasada 5M+E · ości = przyczyny („dlaczego?”), poziome kreski = podprzyczyny, głowa = skutek");})();
+
+// swimlane – faulty
+(function(){const s=document.getElementById("swBad");defs(s);const H=100,W=920;lanes(s,["Klient","Sprzedaż","Magazyn"],H,W);
+oval(s,140,50,"Start");line(s,[[175,50],[195,50]]);rect(s,250,50,"Złóż\nzamówienie");
+oval(s,140,150,"Start");line(s,[[175,150],[330,150]]);rect(s,380,150,"Przyjmij\nzamówienie");
+line(s,[[430,150],[470,150]]);rect(s,530,150,"Towar\ndostępny?","#fff6d6",110);
+line(s,[[585,150],[620,150],[620,250],[630,250]]);rect(s,680,250,"Skompletuj\ni wyślij");
+line(s,[[730,250],[770,250]]);rect(s,820,250,"Wystaw\nfakturę");
+const err=(x,y,n)=>{S(s,"circle",{cx:x,cy:y,r:11,fill:"#c0392b"});S(s,"text",{x,y:y+4,"text-anchor":"middle","font-size":12,fill:"#fff","font-weight":700},n)};
+err(112,128,1);err(300,95,2);err(585,118,3);err(870,222,4);err(895,285,5);})();
+
+// swimlane – correct
+(function(){const s=document.getElementById("swGood");defs(s);const H=120,W=1220;
+["Użytkownik","Dział IT","Serwis"].forEach((n,i)=>{const h=i<2?120:100;S(s,"rect",{x:0,y:i*120,width:W,height:h,fill:i%2?"#fafbfc":"#fff",stroke:"#999"});S(s,"rect",{x:0,y:i*120,width:90,height:h,fill:"#e3e8f0",stroke:"#999"});txt(s,45,i*120+h/2,n,{"font-weight":700})});
+oval(s,140,60,"Start",60);line(s,[[170,60],[198,60]]);rect(s,250,60,"Zgłoś awarię");
+line(s,[[250,85],[250,153]]);rect(s,250,180,"Zarejestruj\nzgłoszenie");
+line(s,[[300,180],[348,180]]);dia(s,390,180,"Kompletne?");
+line(s,[[390,140],[390,87]],"NIE",396,120);rect(s,390,60,"Uzupełnij\ndane");
+line(s,[[340,60],[320,60],[320,176]]);
+line(s,[[430,180],[468,180]],"TAK",434,172);rect(s,520,180,"Diagnoza");
+line(s,[[570,180],[608,180]]);dia(s,650,180,"Zdalnie?");
+line(s,[[690,180],[728,180]],"TAK",694,172);rect(s,780,180,"Naprawa\nzdalna");
+line(s,[[650,220],[650,300],[728,300]],"NIE",656,245);rect(s,780,300,"Naprawa\nw serwisie");
+line(s,[[830,180],[888,180]]);dia(s,930,180,"Udana?");
+line(s,[[930,220],[930,250],[800,250],[800,273]],"NIE",936,245);
+line(s,[[930,140],[930,87]],"TAK",936,120);rect(s,930,60,"Sprawdź\ndziałanie");
+line(s,[[830,300],[990,300],[990,110],[934,110]]);
+line(s,[[980,60],[1018,60]]);dia(s,1060,60,"Działa?");
+line(s,[[1060,100],[1060,153]],"TAK",1066,130);rect(s,1060,180,"Zamknij\nzgłoszenie");
+line(s,[[1060,20],[1060,6],[520,6],[520,153]],"NIE",1066,16);
+line(s,[[1110,180],[1138,180]]);oval(s,1172,180,"Stop",64);})();
+
+function lanesH(s,names,H,W){names.forEach((n,i)=>{S(s,"rect",{x:0,y:i*H,width:W,height:H,fill:i%2?"#fafbfc":"#fff",stroke:"#999"});S(s,"rect",{x:0,y:i*H,width:90,height:H,fill:"#e3e8f0",stroke:"#999"});txt(s,45,i*H+H/2,n,{"font-weight":700})})}
+function mark(s,x,y,n,c){S(s,"circle",{cx:x,cy:y,r:11,fill:c});S(s,"text",{x,y:y+4,"text-anchor":"middle","font-size":12,fill:"#fff","font-weight":700},n)}
+// AS-IS
+(function(){const s=document.getElementById("swAsIs");defs(s);lanesH(s,["Klient","Sprzedaż","Kierownik","Magazyn"],90,1100);
+const O="#d07a1f";
+oval(s,140,45,"Start",60);line(s,[[170,45],[198,45]]);rect(s,260,45,"Wyślij zamówienie\ne-mailem","#eef2fa",120);
+line(s,[[260,70],[260,108]]);rect(s,260,135,"Przepisz zam.\ndo systemu","#eef2fa",110);
+line(s,[[315,135],[343,135]]);rect(s,400,135,"Zadzwoń do\nmagazynu","#eef2fa",110);
+line(s,[[400,160],[400,288]]);rect(s,400,315,"Sprawdź stan\nręcznie","#eef2fa",110);
+line(s,[[455,315],[470,315],[470,135],[483,135]]);rect(s,540,135,"Wydrukuj i daj\ndo akceptacji","#eef2fa",110);
+line(s,[[540,160],[540,198]]);rect(s,540,225,"Akceptacja\nkierownika","#eef2fa",110);
+line(s,[[595,225],[612,225],[612,135],[623,135]]);rect(s,680,135,"Wpisz do arkusza\nmagazynowego","#eef2fa",112);
+line(s,[[736,135],[760,135],[760,315],[768,315]]);rect(s,820,315,"Skompletuj\ni wyślij","#eef2fa",100);
+line(s,[[870,315],[960,315],[960,162]]);rect(s,960,135,"Wystaw fakturę\nręcznie","#eef2fa",110);
+line(s,[[960,110],[960,45],[1023,45]]);oval(s,1058,45,"Stop",64);
+S(s,"rect",{x:620,y:22,width:140,height:46,rx:4,fill:"#fff0e3",stroke:"#d07a1f","stroke-dasharray":"4 3"});txt(s,690,45,"Klient dzwoni\n„co z zamówieniem?”");
+mark(s,205,118,1,O);mark(s,345,290,2,O);mark(s,485,205,3,O);mark(s,740,105,4,O);mark(s,610,30,5,O);mark(s,1020,110,6,O);})();
+// AS-BE
+(function(){const s=document.getElementById("swAsBe");defs(s);lanesH(s,["Klient","System\n(automat.)","Magazyn"],90,1000);
+const G="#1d8a4a";
+oval(s,140,45,"Start",60);line(s,[[170,45],[208,45]]);rect(s,270,45,"Złóż zamówienie\nprzez formularz","#eef2fa",120);
+line(s,[[270,70],[270,108]]);rect(s,270,135,"Auto-rejestracja\n+ walidacja","#e7f6ed",130);
+line(s,[[335,135],[398,135]]);dia(s,440,135,"Towar\ndostępny?");
+line(s,[[440,95],[440,70]],"NIE",446,88);rect(s,440,45,"Auto e-mail:\ntermin dostawy","#e7f6ed",120);line(s,[[500,45],[523,45]]);oval(s,550,45,"Stop",50);
+line(s,[[480,135],[528,135]],"TAK",484,127);rect(s,600,135,"Auto-akceptacja\n(>limit→kierownik)","#e7f6ed",140);
+line(s,[[600,160],[600,198]]);rect(s,600,225,"Skompletuj i wyślij\n(skaner kodów)","#eef2fa",130);
+line(s,[[665,225],[780,225],[780,162]]);rect(s,780,135,"Auto faktura\n+ status/tracking","#e7f6ed",130);
+line(s,[[780,110],[780,72]]);rect(s,780,45,"Otrzymuje fakturę\ni tracking","#eef2fa",130);
+line(s,[[845,45],[878,45]]);oval(s,910,45,"Stop",56);
+mark(s,205,110,1,G);mark(s,400,95,2,G);mark(s,530,105,3,G);mark(s,660,195,4,G);mark(s,850,110,5,G);mark(s,715,110,6,G);})();
+</script>
+</body>
+</html>
